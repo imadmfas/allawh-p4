@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الاجتماعيات — الصف الرابع الابتدائي | اللوح المحاور</title>
+<meta name="description" content="كتاب الاجتماعيات لـالصف الرابع الابتدائي على شكل لعبة مراحل ونجوم، مجانًا في منصة اللوح المحاور.">
+<meta name="theme-color" content="#a0522d">
+<link rel="preload" href="fonts/noto-naskh-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Naskh;src:url(fonts/noto-naskh-arabic-arabic-500-normal.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Naskh;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:Kid;src:url(fonts/andika-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Kid;src:url(fonts/andika-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Mushaf;src:url(fonts/scheherazade-new-arabic-400-normal.woff2) format('woff2');font-display:swap}
+:root{--a:#e5484d;--b:#3aa0e0;--soft:#fff5f5;--ink:#2b2140;--card:#fff;--ok:#2f9e44;--bad:#e03131;--gold:#fab005;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Naskh,Kid,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--soft),#fff 60%);font-size:19px;line-height:1.75;overscroll-behavior:none}
+body.big{font-size:22px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.en{font-family:Kid,Tahoma,sans-serif;direction:ltr;unicode-bidi:isolate}
+.hide{display:none!important}
+#app{max-width:980px;margin:0 auto;padding:0 12px 120px}
+/* الشريط العلوي */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 4px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:2px solid #0000000d;margin:0 -12px 10px;padding-inline:12px}
+.top .ib{width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 2px 0 #0002,0 0 0 2px #0000000f inset;font-size:22px;display:grid;place-items:center}
+.top .ttl{flex:1;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;background:#fff;box-shadow:0 0 0 2px #0000000f inset;font-weight:800;font-size:16px}
+.chip.st{color:#b07800}.chip.co{color:#c2410c}
+/* البطل */
+.hero{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r);background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 0 #0000001f;margin:6px 0 16px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:#ffffff26}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:42px;background:var(--bg,#fff3bf);box-shadow:0 0 0 4px #fff,0 6px 0 #0003;flex:none}
+.hero h1{margin:0;font-size:24px;line-height:1.3}
+.hero p{margin:2px 0 0;opacity:.95;font-size:16px}
+.hero .lv{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hero .chip{background:#ffffffe6;color:var(--ink)}
+.xpbar{height:12px;border-radius:9px;background:#ffffff55;margin-top:8px;overflow:hidden}.xpbar i{display:block;height:100%;background:#fff;border-radius:9px}
+/* العوالم */
+.world{border-radius:28px;padding:16px 12px 22px;margin:0 0 20px;position:relative;overflow:hidden;background:var(--wbg);box-shadow:0 8px 0 #0000001a}
+.world .wh{display:flex;align-items:center;gap:10px;position:relative;z-index:2;background:#ffffffd9;border-radius:18px;padding:8px 12px}
+.world .wh .we{font-size:38px}
+.world .wh b{display:block;font-size:19px;line-height:1.4}
+.world .wh small{display:block;opacity:.75;font-size:15px}
+.world .ring{margin-inline-start:auto;font-weight:900;font-size:15px;background:#fff;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.deco{position:absolute;font-size:34px;opacity:.55;pointer-events:none;z-index:1;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.path{position:relative;z-index:2;padding-top:10px}
+.path svg.line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;width:150px;margin:6px auto 4px;text-align:center}
+.node .dot{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:#fff;box-shadow:0 7px 0 var(--nc,#c92a2a),0 0 0 6px #ffffffb3;transition:transform .15s;position:relative}
+.node:active .dot{transform:translateY(5px);box-shadow:0 2px 0 var(--nc),0 0 0 6px #ffffffb3}
+.node.done .dot{background:#fff9db}
+.node.cur .dot{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 7px 0 var(--nc),0 0 0 14px #ffffff80}}
+.node .n{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--nc);color:#fff;border-radius:99px;min-width:30px;height:30px;font-size:15px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.node .nt{margin-top:8px;font-weight:800;font-size:15px;line-height:1.35;background:#ffffffe6;border-radius:12px;padding:2px 8px;max-width:170px}
+.stars{color:#ced4da;font-size:20px;letter-spacing:1px;line-height:1}.stars .on{color:var(--gold);text-shadow:0 2px 0 #b07800}
+.node .me{position:absolute;top:-34px;font-size:34px;filter:drop-shadow(0 3px 0 #0003);animation:hop 1.2s infinite}
+@keyframes hop{50%{transform:translateY(-8px)}}
+.node.boss .dot{border-radius:26px;width:100px;height:92px;font-size:44px;background:linear-gradient(#fff3bf,#ffd43b)}
+/* الأزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:8px 22px;border-radius:18px;font-weight:800;font-size:20px;background:var(--a);color:#fff;box-shadow:0 6px 0 #0000003b;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0000003b}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 #0002,0 0 0 2px #0000001a inset}
+.btn.go{background:var(--ok)}
+.btn.gold{background:linear-gradient(#ffd43b,#fab005);color:#4a2c00}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+/* التعلّم */
+.stagehead{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.stagehead .em{font-size:44px}
+.stagehead h2{margin:0;font-size:23px;line-height:1.35}
+.stagehead small{opacity:.7;font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;min-height:54px;border-radius:16px;background:#fff;font-weight:800;box-shadow:0 0 0 2px #0000001a inset}
+.tabs button[aria-pressed=true]{background:var(--b);color:#fff;box-shadow:0 5px 0 #0003}
+.card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin:0 0 12px;box-shadow:0 5px 0 #0000001a,0 0 0 2px #0000000d inset;position:relative}
+.card .say{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:20px}
+.card.p{padding-inline-end:60px}
+.card.rule{background:linear-gradient(135deg,#fff9db,#fff);box-shadow:0 5px 0 #f0c419,0 0 0 2px #f0c41955 inset}
+.card.rule:before{content:'💡';font-size:26px;margin-inline-end:6px}
+.card.eg{background:#e7f5ff}
+.card.eg:before{content:'مثال';display:inline-block;background:#1c7ed6;color:#fff;border-radius:9px;padding:0 10px;font-size:15px;margin-inline-end:8px;font-weight:800}
+.card.word{display:flex;gap:10px;align-items:center;background:#f3f0ff}
+.card.word b{font-size:24px;color:#5f3dc4}
+.card.list ul{margin:6px 0 0;padding-inline-start:22px}
+.card.list li{margin:4px 0}
+.card h3{margin:0 0 4px;font-size:19px}
+.ayah{font-family:Mushaf,Naskh,serif;font-size:30px;line-height:2.1;text-align:center;background:linear-gradient(#fffdf5,#fff8e6);box-shadow:0 5px 0 #e9c46a,0 0 0 3px #e9c46a66 inset}
+.ayah .am{font-size:.8em;color:#9c6b00}
+.ayah .rec{display:block;font-family:Naskh;font-size:14px;opacity:.75;margin-top:4px}
+.card.en{background:#edf2ff;font-size:21px}
+.card.en .ar{display:block;direction:rtl;font-family:Naskh;font-size:16px;opacity:.75}
+.tablec{overflow:auto}
+.tablec table{border-collapse:collapse;width:100%;font-size:17px}
+.tablec td,.tablec th{border:2px solid #e9ecef;padding:6px 8px;text-align:center}
+.tablec th{background:var(--soft)}
+/* اللعب */
+.playtop{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.prog{flex:1;height:18px;border-radius:12px;background:#e9ecef;overflow:hidden;box-shadow:0 0 0 2px #0000000f inset}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--a));border-radius:12px;transition:width .4s}
+.qbox{background:#fff;border-radius:26px;padding:16px 16px 18px;box-shadow:0 7px 0 #0000001c,0 0 0 2px #0000000d inset;position:relative;min-height:300px}
+.qtag{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border-radius:99px;padding:2px 12px;font-weight:800;font-size:15px;margin-bottom:6px}
+.qtext{font-size:23px;font-weight:700;line-height:1.7;margin:4px 0 14px;padding-inline-end:52px}
+.qtext.en,.opt.en{font-size:24px}
+.qbox .say{position:absolute;top:14px;inset-inline-end:14px;width:50px;height:50px;border-radius:50%;background:var(--soft);font-size:24px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.opt{min-height:66px;border-radius:18px;background:#fff;padding:10px 14px;font-weight:700;font-size:21px;box-shadow:0 6px 0 #0000002b,0 0 0 3px #0000001a inset;text-align:center;line-height:1.5;transition:transform .12s,background .2s}
+.opt:active{transform:translateY(4px)}
+.opt.ok{background:#d3f9d8;box-shadow:0 6px 0 #2b8a3e,0 0 0 3px #2b8a3e inset}
+.opt.no{background:#ffe3e3;box-shadow:0 6px 0 #c92a2a,0 0 0 3px #c92a2a inset;opacity:.75}
+.opt.hint{animation:glow 1s infinite}
+@keyframes glow{50%{box-shadow:0 6px 0 #2b8a3e,0 0 0 6px #69db7c inset;background:#ebfbee}}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* بالونات */
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:8px 0 4px}
+.bal{width:min(44%,190px);min-height:150px;border-radius:50% 50% 46% 46%/55% 55% 45% 45%;color:#fff;font-weight:800;font-size:20px;padding:20px 12px;display:grid;place-items:center;position:relative;box-shadow:inset -12px -16px 0 #0000001f,inset 10px 10px 0 #ffffff3d;animation:float 3.2s ease-in-out infinite;text-shadow:0 2px 0 #0004;line-height:1.4}
+.bal:after{content:'';position:absolute;bottom:-26px;left:50%;width:2px;height:26px;background:#8888}
+.bal:nth-child(2){animation-delay:.6s}.bal:nth-child(3){animation-delay:1.2s}.bal:nth-child(4){animation-delay:1.8s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.bal.ok{animation:pop .5s forwards}
+@keyframes pop{60%{transform:scale(1.25)}100%{transform:scale(0);opacity:0}}
+.bal.no{filter:grayscale(.8);opacity:.6}
+.bal.hint{outline:6px solid #69db7c;outline-offset:4px}
+/* صناديق */
+.chest{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:20px;background:linear-gradient(#a0522d,#7a3e1f);color:#fff;box-shadow:0 7px 0 #4a2511;font-weight:800;font-size:20px;min-height:90px;justify-content:center;text-align:center}
+.chest:before{content:'🔒';font-size:26px}
+.chest.ok{background:linear-gradient(#ffe066,#fab005);color:#4a2c00}.chest.ok:before{content:'💎'}
+.chest.no{opacity:.55}.chest.hint{outline:6px solid #69db7c;outline-offset:3px}
+/* صح وخطأ */
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tf .opt{min-height:120px;font-size:30px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tf .opt span{font-size:52px;line-height:1}
+.tf .t{background:#ebfbee}.tf .f{background:#fff5f5}
+/* توصيل */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;position:relative}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.match .opt{min-height:60px;font-size:19px}
+.match .opt.sel{background:#fff3bf;box-shadow:0 6px 0 #f08c00,0 0 0 3px #f08c00 inset}
+.match .opt.done{opacity:.95}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.mem .opt{min-height:96px;font-size:18px;perspective:600px}
+.mem .opt.back{background:linear-gradient(135deg,var(--a),var(--b));color:transparent;text-shadow:none}
+.mem .opt.back:after{content:'❓';color:#fff;font-size:34px}
+/* ترتيب وإكمال */
+.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:74px;padding:10px;border-radius:18px;background:#f1f3f5;box-shadow:0 0 0 3px #dee2e6 inset;margin-bottom:12px;align-items:center}
+.slots.train .opt{border-radius:14px 14px 22px 22px;background:#fff3bf}
+.slots.train .opt:after{content:'⚫ ⚫';display:block;font-size:11px;letter-spacing:8px;margin-top:2px}
+.slots .ph{opacity:.5;font-size:16px;padding:0 6px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pool .opt,.slots .opt{min-height:56px;padding:8px 14px;font-size:20px}
+.pool .opt.used{visibility:hidden}
+.sentence{font-size:24px;line-height:2.2;font-weight:700;margin:6px 0 14px}
+.blank{display:inline-block;min-width:110px;border-bottom:4px dashed var(--b);text-align:center;color:var(--b);padding:0 6px}
+.blank.ok{border-bottom-color:var(--ok);color:var(--ok);border-bottom-style:solid}
+/* السلال */
+.sortq{display:flex;justify-content:center;margin:8px 0 18px;min-height:76px}
+.sortq .opt{font-size:22px;padding:10px 24px;background:#fff9db;animation:float 2.6s infinite}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bin{min-height:130px;border-radius:12px 12px 34px 34px;background:linear-gradient(#ffd8a8,#f59f00);box-shadow:0 7px 0 #b35c00;padding:10px;font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#4a2c00}
+.bin:before{content:'🧺';font-size:34px}
+.bin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.bin .got span{background:#fff;border-radius:9px;padding:0 8px;font-size:14px}
+.bin.hint{outline:6px solid #69db7c;outline-offset:3px}
+/* الأرقام */
+.numdisp{font-size:clamp(26px,7vw,42px);font-weight:900;text-align:center;min-height:72px;border-radius:18px;background:#f1f3f5;margin-bottom:12px;letter-spacing:3px;box-shadow:0 0 0 3px #dee2e6 inset;direction:ltr}
+.numdisp.ok{background:#d3f9d8}.numdisp.no{background:#ffe3e3}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;direction:ltr;max-width:460px;margin:0 auto}
+.pad button{min-height:62px;border-radius:16px;background:#fff;font-size:28px;font-weight:900;box-shadow:0 5px 0 #0003,0 0 0 2px #0000001a inset}
+.pad button:active{transform:translateY(3px)}
+.pad .k-ok{background:var(--ok);color:#fff}.pad .k-del{background:#ffe3e3}
+.expl{margin-top:14px;padding:10px 14px;border-radius:16px;background:#e7f5ff;font-size:18px;box-shadow:0 0 0 2px #74c0fc inset}
+.nextbar{position:fixed;inset:auto 0 0 0;z-index:40;padding:12px;display:flex;justify-content:center;background:linear-gradient(transparent,#fff 40%)}
+.nextbar .btn{min-width:240px}
+/* النتيجة */
+.result{text-align:center;padding:20px 8px}
+.result .big{font-size:90px;line-height:1.1;animation:pop2 .8s}
+@keyframes pop2{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15)}100%{transform:none}}
+.result .stars{font-size:62px}
+.result .stars span{display:inline-block;animation:pop2 .6s backwards}
+.result .stars span:nth-child(2){animation-delay:.25s}.result .stars span:nth-child(3){animation-delay:.5s}
+.result h2{margin:8px 0;font-size:28px}
+.feedback{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:60;font-size:34px;font-weight:900;background:#fff;border-radius:22px;padding:10px 26px;box-shadow:0 10px 0 #0002;pointer-events:none;animation:fb .9s forwards}
+@keyframes fb{0%{transform:translate(-50%,-50%) scale(.3)}20%{transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+.conf{position:fixed;z-index:70;pointer-events:none;font-size:22px;top:-30px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+/* ملف الطالب */
+dialog{border:0;border-radius:26px;padding:18px;max-width:440px;width:92vw;box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0006}
+dialog input{width:100%;font:inherit;font-size:22px;padding:10px 14px;border-radius:14px;border:3px solid #dee2e6;margin:8px 0}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 14px}
+.avs button{aspect-ratio:1;border-radius:50%;font-size:28px;background:var(--bg)}
+.avs button[aria-pressed=true]{box-shadow:0 0 0 4px var(--a)}
+.foot{text-align:center;font-size:14px;opacity:.7;margin-top:30px}
+.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+.toolbar .chip{min-height:40px;cursor:pointer}
+@media (max-width:520px){.qtext{font-size:21px}.opt{font-size:19px}.node{width:130px}.node .dot{width:76px;height:76px;font-size:32px}.ayah{font-size:26px}.bal{min-height:130px;font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.calm .deco,body.calm .conf{display:none}
+</style></head>
+<body><main id="app"></main>
+<script>window.BOOK={"id":"socialp4","grade":"p4","subject":"social","edition":"الطبعة الرابعة عشرة 1445هـ/2024م","units":[{"no":1,"title":"الفصل الأول: البيئة المحلية","lessons":[{"id":"u1-l1","title":"ما علم الجغرافية؟","pages":"5-8","e":"🏔️","learn":[{"t":"p","x":"الجبل ظاهرة طبيعية، ومثله التلال والسهول والهضاب والبحار والمحيطات والأنهار والنبات الطبيعي، وأحوال الجو مثل البرق والرعد."},{"t":"rule","x":"الظواهر الطبيعية: هي الظواهر التي لا دخل للإنسان في تكوينها أو حدوثها."},{"t":"rule","x":"الظواهر البشرية: هي الظواهر التي يتدخل الإنسان في تكوينها وحدوثها، مثل المدينة بما فيها من مبانٍ وطرق وجسور وأنفاق ومصانع."},{"t":"rule","x":"علم الجغرافية: يدرس المكان بما يحتويه من ظواهر طبيعية وبشرية، ويدرس التأثير المتبادل بينهما."},{"t":"list","title":"أمثلة","items":["طبيعية: جبل، برق، شلال، نبات طبيعي، نهر، مطر، زهرة، شجرة","بشرية: مدينة، مصنع، أرض مزروعة، سيارة، مبانٍ عالية، بيت"]}],"q":[{"k":"mcq","q":"العلم الذي يدرس المكان بما فيه من ظواهر طبيعية وبشرية هو:","o":["علم الجغرافية","علم الحساب","علم النحو"],"a":0},{"k":"mcq","q":"أيّ مما يأتي ظاهرة طبيعية؟","o":["الجبل","المصنع","الجسر"],"a":0},{"k":"mcq","q":"أيّ مما يأتي ظاهرة بشرية؟","o":["المدينة","البرق","الشلال"],"a":0},{"k":"tf","q":"الظواهر الطبيعية هي التي لا دخل للإنسان في تكوينها أو حدوثها.","a":true},{"k":"tf","q":"البرق والرعد من الظواهر البشرية.","a":false,"h":"البرق والرعد من أحوال الجو، وهي ظواهر طبيعية."},{"k":"tf","q":"الجسور والأنفاق من صنع الإنسان، لذلك نسميها ظواهر بشرية.","a":true},{"k":"tf","q":"يعد الجبل ظاهرة بشرية.","a":false},{"k":"sort","q":"صنّف الظواهر الآتية:","bins":["ظاهرة طبيعية","ظاهرة بشرية"],"items":[["زهرة",0],["سيارة",1],["نهر",0],["مبانٍ عالية",1],["مطر",0],["بيت",1],["شجرة",0],["مصنع",1]]},{"k":"fill","q":"الظواهر ___ هي التي يتدخل الإنسان في تكوينها وحدوثها.","o":["البشرية","الطبيعية"],"a":0},{"k":"fill","q":"يدرس علم الجغرافية التأثير ___ بين الظواهر الطبيعية والبشرية.","o":["المتبادل","القديم","البعيد"],"a":0}]},{"id":"u1-l2","title":"بيئتك التي تعيش فيها (بيئتك المحلية)","pages":"9-11","e":"🏡","learn":[{"t":"rule","x":"البيئة: هي المكان الذي يعيش فيه الإنسان، وتشمل الهواء والماء والأرض وكل شيء يحيط بنا نتأثر به ويؤثر بنا."},{"t":"rule","x":"البيئة المحلية: هي المنطقة التي تعيش فيها أنت وأسرتك وجيرانك، وفيها بيتك ومدرستك والحدائق العامة."},{"t":"list","title":"من البيئات في بلدنا","items":["بيئة المدينة","بيئة الريف","بيئة البادية"]},{"t":"list","title":"ظواهر بشرية في بيئتك المحلية","items":["البيت: ظاهرة بشرية صغيرة تعيش فيه، يحميك من الحرارة والأمطار والعواصف، وتختلف البيوت في مساحتها وأشكالها وتصاميمها ومواد بنائها.","المدرسة: المكان الذي تتعلم فيه، وتقع قريبة من بيتك ضمن المحلة السكنية.","الحدائق: تجمع ظواهر طبيعية (أزهار وأشجار وحشائش ومياه) وظواهر بشرية (ألعاب وأبنية ومقاعد)، ووجدت للترفيه والترويح."]},{"t":"rule","x":"المدينة: مجموعة من عدة بيئات محلية (مناطق مختلفة) تختلف في وظيفتها، أي طبيعة الأعمال التي يقوم بها السكان."},{"t":"p","x":"من المدن ما هو ذو طابع سكني وصناعي وتجاري مثل بغداد والبصرة، ومنها ما هو ذو طابع سياحي ديني مثل النجف الأشرف وكربلاء المقدسة وسامراء."},{"t":"p","x":"من أجل بيئة أجمل: ازرع ولا تقطع."}],"q":[{"k":"mcq","q":"المكان الذي يعيش فيه الإنسان ويشمل الهواء والماء والأرض هو:","o":["البيئة","الخريطة","البوصلة"],"a":0},{"k":"mcq","q":"أيّ مما يأتي من البيئات في بلدنا؟","o":["بيئة البادية","بيئة القطب","بيئة الغابات الاستوائية"],"a":0},{"k":"mcq","q":"مدينة ذات طابع سياحي ديني:","o":["كربلاء المقدسة","البصرة","بغداد"],"a":0},{"k":"tf","q":"البيت ظاهرة بشرية يحميك من الحرارة والأمطار والعواصف.","a":true},{"k":"tf","q":"تقع المدرسة عادة بعيدة جدًا عن المحلة السكنية.","a":false,"h":"المدرسة تقع على مسافة قريبة من بيتك ضمن المحلة السكنية."},{"k":"tf","q":"الحدائق تجمع بين ظواهر طبيعية وظواهر بشرية.","a":true},{"k":"tf","q":"لو جمعنا عدة محلات سكنية نحصل على مدينة.","a":true},{"k":"sort","q":"صنّف ما في الحديقة:","bins":["ظاهرة طبيعية","ظاهرة بشرية"],"items":[["الأزهار",0],["الأشجار",0],["الحشائش",0],["الألعاب",1],["المقاعد",1],["الأبنية",1]]},{"k":"match","q":"صِل كل ظاهرة بما يناسبها:","p":[["البيت","يحميك من الحرارة"],["المدرسة","تتعلم فيها"],["الحديقة","للترفيه والترويح"]]},{"k":"fill","q":"المدينة مجموعة من عدة بيئات ___.","o":["محلية","صحراوية","بحرية"],"a":0},{"k":"mcq","q":"لو رمى أحد الزوار النفايات في الماء داخل الحديقة، فالتصرف الصحيح أن:","o":["ننصحه بلطف برمي النفايات في مكانها","نرمي نحن أيضًا النفايات","نترك الحديقة متسخة"],"a":0}]},{"id":"u1-l3","title":"الخريطة","pages":"11-16","e":"🗺️","learn":[{"t":"rule","x":"الخريطة: رسم مصغر أو مخطط مبسط يمثل سطح الكرة الأرضية أو جزءًا صغيرًا منها، وتستخدم فيه الرموز والألوان."},{"t":"list","title":"من يحتاج الخريطة؟","items":["معلم الجغرافية ليشرح الدرس.","الطيار لتحديد خط سير الطائرة ومعرفة مواقع المطارات.","قائد السفينة لتحديد خط سيرها ومعرفة مواقع الموانئ.","السائح لمعرفة الأماكن السياحية والأثرية.","مهندس الطرق.","العاملون في الأنواء الجوية لبيان حالة الجو.","لتحديد مواقع الدول والمدن والظواهر الطبيعية والبشرية."]},{"t":"h","x":"عناصر الخريطة"},{"t":"list","title":"عناصر الخريطة","items":["عنوان الخريطة: اسمها، يوضع في أعلى الخريطة أو أسفلها، مثل خريطة العراق.","مقياس الرسم: يوضع في أسفل الخريطة، ونعرف به المسافة الحقيقية بين المدن، بوحدات مثل المتر والكيلومتر والميل.","مفتاح الخريطة (دليل الخريطة): مربع أو مستطيل يوضح المعلومات برموز وألوان، ويوضع في أسفل الخريطة.","اتجاه الشمال: يوضع في الجهة العليا من الخريطة لمعرفة اتجاهها الصحيح.","إطار الخريطة: الخط الذي يحيط بالخريطة من جميع جهاتها، وتوضع عليه أرقام دوائر العرض وخطوط الطول."]},{"t":"p","x":"سُمّي المفتاح بهذا الاسم لأنه يساعدنا على فهم الخريطة، مثل مفتاح المنزل الذي نستعين به عند دخول البيت."},{"t":"h","x":"أنواع الخرائط"},{"t":"list","title":"أنواع الخرائط","items":["الخرائط الطبيعية: توضح الظواهر الطبيعية كالجبال والتلال والهضاب والسهول والوديان والأنهار.","الخرائط البشرية: توضح الظواهر البشرية مثل مواقع الدول وأحجامها وحدودها وتوزيع السكان والصناعات."]}],"q":[{"k":"mcq","q":"الرسم المصغر الذي يمثل سطح الأرض أو جزءًا منه بالرموز والألوان هو:","o":["الخريطة","البوصلة","الساعة"],"a":0},{"k":"mcq","q":"يحتاج المعلم الخريطة:","o":["لمعرفة مواقع الدول","لمعرفة الوقت","لصيد الأسماك"],"a":0},{"k":"mcq","q":"المكان الذي توضع فيه رموز الخريطة هو:","o":["العنوان","المفتاح","المقياس"],"a":1},{"k":"mcq","q":"أراد سائح أن يزور موقعًا أثريًا ولم يعرف مكانه، فالوسيلة التي يستعملها هي:","o":["الساعة","النظارة","الخريطة"],"a":2},{"k":"match","q":"صِل كل عنصر من عناصر الخريطة بعمله:","p":[["مقياس الرسم","معرفة المسافة الحقيقية"],["مفتاح الخريطة","شرح الرموز والألوان"],["اتجاه الشمال","معرفة اتجاه الخريطة"],["عنوان الخريطة","اسم الخريطة"],["إطار الخريطة","يحيط بالخريطة"]]},{"k":"match","q":"صِل كل شخص بسبب حاجته إلى الخريطة:","p":[["الطيار","مواقع المطارات"],["قائد السفينة","مواقع الموانئ"],["السائح","الأماكن الأثرية"],["الأنواء الجوية","بيان حالة الجو"]]},{"k":"tf","q":"يوضع اتجاه الشمال عادة في الجهة العليا من الخريطة.","a":true},{"k":"tf","q":"ترسم المدن على الخريطة بأبعادها الحقيقية.","a":false,"h":"ترسم بأحجام أصغر من الواقع باستخدام مقياس الرسم."},{"k":"tf","q":"توضع على إطار الخريطة أرقام دوائر العرض وخطوط الطول.","a":true},{"k":"sort","q":"صنّف ما توضحه الخرائط:","bins":["خريطة طبيعية","خريطة بشرية"],"items":[["الجبال",0],["الأنهار",0],["الوديان",0],["حدود الدول",1],["توزيع السكان",1],["الصناعات",1]]},{"k":"fill","q":"الخرائط التي توضح الجبال والسهول والأنهار هي الخرائط ___.","o":["الطبيعية","البشرية"],"a":0},{"k":"fill","q":"من وحدات قياس المسافة: المتر والكيلومتر و___.","o":["الميل","اللتر","الكيلوغرام"],"a":0}]},{"id":"u1-l4","title":"الاتجاهات","pages":"17-23","e":"🧭","learn":[{"t":"p","x":"نستخدم كلمات مثل أمام وخلف ويمين ويسار وفوق وتحت لتحديد الأشياء الصغيرة حولنا، ولتحديد أماكن الظواهر الجغرافية نحتاج إلى معرفة الاتجاهات، وهي نوعان."},{"t":"rule","x":"الاتجاهات الأصلية أربعة: الشمال والشرق والجنوب والغرب."},{"t":"eg","x":"إذا وقفت ووجهك نحو الشمال: يكون الجنوب خلفك، ويدك اليسرى نحو الغرب، ويدك اليمنى نحو الشرق."},{"t":"rule","x":"الجهة الفرعية: هي الجهة التي تقع بين جهتين أصليتين، وهي أربع: الشمال الشرقي، الشمال الغربي، الجنوب الشرقي، الجنوب الغربي."},{"t":"list","title":"فوائد معرفة الاتجاهات","items":["تحديد اتجاه القبلة.","تحديد مواقع الدول بالنسبة لبعضها ومواقع المدن."]},{"t":"list","title":"كيف نعرف الاتجاهات؟","items":["في النهار: بواسطة الشمس، فنحن نعرف جهة شروقها وغروبها.","في الليل: بواسطة النجم القطبي الذي يشير دائمًا إلى جهة الشمال.","في كل الأوقات: بواسطة البوصلة التي تشير إبرتها المغناطيسية دائمًا إلى الشمال."]},{"t":"p","x":"الاتجاهات الأصلية ثابتة لا تتغير، تشرق الشمس من الشرق وتغرب من الغرب."}],"q":[{"k":"mcq","q":"تغرب الشمس من جهة:","o":["الغرب","الشرق","الشمال"],"a":0},{"k":"mcq","q":"تقسم الاتجاهات الأصلية إلى ___ اتجاهات:","o":["أربعة","ثلاثة","خمسة"],"a":0},{"k":"mcq","q":"إذا كان الشرق عن يميني يكون الغرب عن:","o":["أمامي","خلفي","يساري"],"a":2},{"k":"mcq","q":"إذا كان الجنوب خلفي يكون الشمال:","o":["أمامي","يميني","يساري"],"a":0},{"k":"mcq","q":"الأداة التي تشير إبرتها المغناطيسية دائمًا إلى الشمال هي:","o":["البوصلة","الساعة","المسطرة"],"a":0},{"k":"match","q":"صِل كل جهة فرعية بالجهتين اللتين تقع بينهما:","p":[["الشمال الشرقي","الشمال والشرق"],["الشمال الغربي","الشمال والغرب"],["الجنوب الشرقي","الجنوب والشرق"],["الجنوب الغربي","الجنوب والغرب"]]},{"k":"tf","q":"الجهة التي يحددها النجم القطبي دائمًا هي جهة الشمال.","a":true},{"k":"tf","q":"الشرق والغرب جهتان متقابلتان.","a":true},{"k":"tf","q":"تشرق الشمس من جهة الغرب.","a":false},{"k":"tf","q":"من فوائد معرفة الاتجاهات تحديد اتجاه القبلة.","a":true},{"k":"sort","q":"صنّف الاتجاهات الآتية:","bins":["اتجاه أصلي","اتجاه فرعي"],"items":[["الشمال",0],["الجنوب",0],["الشرق",0],["الغرب",0],["الشمال الشرقي",1],["الجنوب الغربي",1],["الشمال الغربي",1],["الجنوب الشرقي",1]]},{"k":"match","q":"على خريطة العراق الإدارية، صِل كل سؤال بجوابه:","p":[["شمال محافظة بغداد","صلاح الدين"],["غرب محافظة بغداد","الأنبار"],["جنوب العراق على الخليج","البصرة"]]},{"k":"fill","q":"نعرف الاتجاهات في النهار بواسطة ___.","o":["الشمس","النجم القطبي","القمر"],"a":0}]}]},{"no":2,"title":"الفصل الثاني: البيئات الجغرافية","lessons":[{"id":"u2-l1","title":"بيئة المدينة","pages":"24-29","e":"🏙️","learn":[{"t":"rule","x":"البيئة الجغرافية: هي المكان الذي يعيش فيه الإنسان، يؤثر فيه ويتأثر به، وفي وطننا بيئات منها بيئة المدينة وبيئة الريف."},{"t":"rule","x":"المدينة: تجمع سكاني كبير المساحة كثير السكان، ويعرف سكانها بالحضر، وأغلب السكان يعيشون في المدن."},{"t":"list","title":"أعمال سكان المدينة","items":["الدوائر والمؤسسات الحكومية","الشركات","التجارة","الصناعة","الخدمات"]},{"t":"p","x":"كثير من سكان المدن قدموا إليها من القرى أو من أماكن أخرى، ويرتدون الملابس العصرية. وتتكون المدينة من مبانٍ عالية ومنازل كبيرة وحدائق عامة."},{"t":"p","x":"استعمالات الأرض في المدينة متعددة: مبانٍ للسكن، ومبانٍ حكومية، ومناطق صناعية وتجارية، ومبانٍ خدمية كالمستشفيات والمدارس، وحدائق للترفيه، وأماكن عبادة كالجوامع والكنائس. ومواد البناء فيها الإسمنت والطابوق والحديد المسلح والأصباغ."},{"t":"list","title":"وظائف المدن","items":["صناعية أو تجارية أو إدارية: بغداد والموصل والبصرة.","دينية: مكة المكرمة والمدينة المنورة والنجف الأشرف وكربلاء المقدسة.","سياحية: أربيل والسليمانية ودهوك ومدينة بابل الأثرية."]},{"t":"list","title":"لماذا يفضل الناس العيش في المدن؟","items":["توافر فرص العمل الكثيرة.","توافر الخدمات مثل الجامعات والمدارس والمستشفيات.","ارتفاع دخل الفرد."]},{"t":"list","title":"مشكلات المدن","items":["تلوث الهواء بسبب كثرة المصانع والسيارات.","الازدحام السكاني والمروري.","الضوضاء المصاحبة لكثرة السيارات والآليات."]}],"q":[{"k":"mcq","q":"يعرف سكان المدن بـ:","o":["الحضر","القرويين","البدو"],"a":0},{"k":"mcq","q":"المدينة تجمع سكاني:","o":["كبير المساحة كثير السكان","صغير المساحة قليل السكان","بلا سكان"],"a":0},{"k":"mcq","q":"من مواد البناء الرئيسة في مباني المدينة:","o":["الإسمنت والطابوق والحديد المسلح","القصب والبردي فقط","الخيام"],"a":0},{"k":"match","q":"صِل كل مدينة بوظيفتها التي تشتهر بها:","p":[["أربيل","الاصطياف صيفًا"],["البصرة","كثرة الموانئ البحرية"],["بغداد","الدوائر المركزية للدولة"],["النجف الأشرف","زيارة العتبات المقدسة"]]},{"k":"match","q":"صِل كل موقف بالمشكلة التي يسببها في المدينة:","p":[["وجود المصانع داخل المدن","تلوث الهواء"],["استخدام منبه السيارات كثيرًا","الضوضاء"],["دخول السيارات الكبيرة طوال اليوم","الازدحام المروري"]]},{"k":"sort","q":"صنّف المدن حسب وظيفتها:","bins":["دينية","سياحية"],"items":[["مكة المكرمة",0],["المدينة المنورة",0],["كربلاء المقدسة",0],["السليمانية",1],["دهوك",1],["مدينة بابل الأثرية",1]]},{"k":"tf","q":"أغلب السكان يعيشون في المدن.","a":true},{"k":"tf","q":"من أسباب تفضيل العيش في المدن ارتفاع دخل الفرد.","a":true},{"k":"tf","q":"الهواء في المدن خالٍ تمامًا من التلوث.","a":false,"h":"من مشكلات المدن تلوث الهواء بسبب المصانع والسيارات."},{"k":"tf","q":"يعد الإسمنت من مواد البناء الرئيسة لمساكن المدن.","a":true},{"k":"fill","q":"من مشكلات المدن الازدحام السكاني و___.","o":["المروري","الزراعي","الهادئ"],"a":0},{"k":"mcq","q":"أيّ مما يأتي من المباني الخدمية في المدينة؟","o":["المستشفيات والمدارس","الجوامع والكنائس","الحدائق العامة"],"a":0}]},{"id":"u2-l2","title":"بيئة الريف","pages":"30-32","e":"🌴","learn":[{"t":"rule","x":"القرية: تجمع سكاني صغير المساحة، عدد سكانها قليل، ويعرف سكانها بالقرويين، وترتبط أعمالهم بالزراعة وتربية الحيوانات."},{"t":"list","title":"مميزات القرية","items":["هواؤها خالٍ من التلوث.","أجواؤها هادئة ومريحة.","سكانها تربطهم علاقات اجتماعية قوية، فهم متعارفون ومتآلفون."]},{"t":"p","x":"المباني في بيئة الريف بسيطة ومنتشرة بصورة متفرقة هنا وهناك، وتبنى غالبًا من الطين والطابوق، وقد يستعمل الإسمنت والحديد المسلح بنسبة قليلة."},{"t":"p","x":"تتشابه أغلب المناطق الريفية في طبيعة الأعمال، وتختلف في نوع المحاصيل التي تزرع والحيوانات التي تربى أو تصطاد، مثل صيد الأسماك أو الطيور أو الغزلان. فالطابع الزراعي هو السائد فيها."},{"t":"list","title":"مؤسسات قد توجد في القرية","items":["مدرسة ابتدائية","مدرسة متوسطة","مدرسة ثانوية","مركز صحي"]}],"q":[{"k":"mcq","q":"يعرف سكان القرية بـ:","o":["القرويين","الحضر","السياح"],"a":0},{"k":"mcq","q":"ترتبط أعمال سكان القرية بـ:","o":["الزراعة وتربية الحيوانات","الشركات والمصانع الكبيرة","الموانئ البحرية"],"a":0},{"k":"mcq","q":"مواد البناء في الريف غالبًا من:","o":["الطين والطابوق","الزجاج والحديد","الرخام فقط"],"a":0},{"k":"tf","q":"القرية تجمع سكاني كبير المساحة كثير السكان.","a":false,"h":"القرية صغيرة المساحة وسكانها قليلون."},{"k":"tf","q":"هواء القرية خالٍ من التلوث.","a":true},{"k":"tf","q":"سكان القرية تربطهم علاقات اجتماعية قوية.","a":true},{"k":"tf","q":"الطابع الصناعي هو السائد في المناطق الريفية.","a":false,"h":"الطابع الزراعي هو السائد في الريف."},{"k":"sort","q":"وزّع المميزات الآتية:","bins":["المدينة","القرية"],"items":[["توافر الخدمات",0],["قلة الخدمات",1],["الضوضاء",0],["الهدوء",1],["كثيرة السكان",0],["قليلة السكان",1],["هواؤها ملوث",0],["فرص عمل قليلة",1]]},{"k":"fill","q":"المباني في الريف بسيطة وتنتشر بصورة ___.","o":["متفرقة","متلاصقة","عالية"],"a":0},{"k":"mcq","q":"من الحرف في الريف:","o":["صيد الأسماك","صناعة السيارات","إدارة الوزارات"],"a":0}]},{"id":"u2-l3","title":"مراجعة الوحدة","pages":"33","e":"📝","learn":[{"t":"p","x":"نراجع ما تعلمناه في الفصلين الأول والثاني: الظواهر الطبيعية والبشرية، والخريطة، والاتجاهات، والمدينة والقرية."},{"t":"list","title":"تذكر","items":["مفتاح الخريطة مكان رموزها.","الاتجاهات الأصلية أربعة.","عاصمة العراق بغداد.","يعرف سكان المدن بالحضر، وسكان القرى بالقرويين."]}],"q":[{"k":"mcq","q":"يعد الجبل ظاهرة:","o":["بشرية","طبيعية","حضارية"],"a":1},{"k":"mcq","q":"عاصمة العراق هي:","o":["البصرة","الموصل","بغداد"],"a":2},{"k":"mcq","q":"المكان الذي توضع فيه رموز الخريطة هو:","o":["العنوان","المفتاح","المقياس"],"a":1},{"k":"tf","q":"القرية تجمع سكاني كبير المساحة كثير السكان.","a":false},{"k":"tf","q":"يعرف سكان المدن بالحضر.","a":true},{"k":"tf","q":"الشرق والغرب جهتان متقابلتان.","a":true},{"k":"tf","q":"يعد المسكن الذي يعيش فيه الإنسان ظاهرة بشرية.","a":true},{"k":"tf","q":"يعد الإسمنت من مواد البناء الرئيسة لمساكن المدن.","a":true},{"k":"fill","q":"تقسم الاتجاهات الأصلية إلى ___ اتجاهات.","o":["أربعة","ثلاثة","خمسة"],"a":0},{"k":"match","q":"صِل كل حاجة بالشخص الذي يستعمل الخريطة لأجلها:","p":[["المعلم","معرفة مواقع الدول"],["الطيار","معرفة مواقع المطارات"],["قائد السفينة","معرفة مواقع الموانئ"]]},{"k":"sort","q":"قارن بين المدينة والقرية:","bins":["المدينة","القرية"],"items":[["كبيرة المساحة",0],["صغيرة المساحة",1],["سكانها الحضر",0],["سكانها القرويون",1],["مبانٍ عالية",0],["مبانٍ من الطين",1]]}]}]},{"no":3,"title":"الفصل الثالث: مفاهيم تاريخية","lessons":[{"id":"u3-l1","title":"مفاهيم تاريخية (يوم أمس، الأسبوع الماضي، الشهر الماضي، السنة الماضية)","pages":"34-38","e":"📅","learn":[{"t":"rule","x":"يوم أمس: هو كل عمل عملته أو فعل قمت به وحدك أو مع أصدقائك أو عائلتك خلال 24 ساعة الماضية."},{"t":"rule","x":"الأسبوع الماضي: هو السبعة أيام الماضية، وكل عمل قمنا به فيها جزء من حياتنا وتاريخنا."},{"t":"list","title":"أيام الأسبوع","items":["السبت (اليوم الأول)","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة (اليوم السابع)"]},{"t":"p","x":"الأشهر نوعان: أشهر ميلادية (شمسية) وأشهر هجرية (قمرية)."},{"t":"rule","x":"الأشهر الميلادية (الشمسية) اثنا عشر شهرًا: سبعة منها 31 يومًا، وأربعة منها 30 يومًا، وشهر واحد 28 أو 29 يومًا وهو شهر شباط."},{"t":"rule","x":"الأشهر الهجرية (القمرية) اثنا عشر شهرًا، تتراوح أيام كل شهر بين 29 و30 يومًا."},{"t":"rule","x":"الشهر الماضي: هو الثلاثون أو الواحد والثلاثون يومًا التي سبقت الشهر الذي نحن فيه الآن."},{"t":"rule","x":"السنة 12 شهرًا، أي 52 أسبوعًا، أي 365 يومًا. والسنة الماضية هي الاثنا عشر شهرًا الماضية التي مرت عليك من عمرك."},{"t":"list","title":"بالسنين نعدّ (نؤرخ) أعمار الدول والحضارات","items":["استمرت دولة الخلفاء الراشدين 30 سنة.","استمرت الحضارة العربية الإسلامية 600 سنة.","شُرّع الدستور العراقي الجديد سنة 2005م."]},{"t":"rule","x":"التاريخ هو الزمن الماضي الذي مرّ بنا."},{"t":"list","title":"فوائد دراسة التاريخ","items":["نطّلع على الماضي ونستفيد منه في معرفة الحاضر، فمعرفة أسباب نجاحنا في العام الماضي تفيدنا للمثابرة هذا العام.","نتعظ ونأخذ العبرة من حياة الآخرين وتجاربهم لكي لا نقع في الأخطاء التي ارتكبت قبلنا."]}],"q":[{"k":"num","q":"كم يومًا في الأسبوع؟","a":"7"},{"k":"num","q":"كم شهرًا في السنة؟","a":"12"},{"k":"num","q":"كم أسبوعًا في السنة؟","a":"52"},{"k":"num","q":"كم يومًا في السنة؟","a":"365"},{"k":"mcq","q":"الشهر الميلادي الذي يتكون من 28 أو 29 يومًا هو:","o":["شباط","آذار","تموز"],"a":0},{"k":"mcq","q":"يوم أمس هو كل ما فعلته خلال:","o":["24 ساعة الماضية","الأسبوع القادم","السنة الماضية"],"a":0},{"k":"mcq","q":"الأسبوع الماضي هو السبعة أيام:","o":["القادمة","الماضية","الحالية"],"a":1},{"k":"order","q":"رتّب أيام الأسبوع من الأول إلى الأخير:","o":["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]},{"k":"tf","q":"تتراوح أيام الشهر الهجري (القمري) بين 29 و30 يومًا.","a":true},{"k":"tf","q":"السنة الماضية هي الاثنا عشر شهرًا القادمة.","a":false,"h":"السنة الماضية هي الاثنا عشر شهرًا الماضية."},{"k":"tf","q":"من فوائد دراسة التاريخ أخذ العبرة من تجارب الآخرين.","a":true},{"k":"match","q":"صِل كل سؤال بجوابه:","p":[["مدة دولة الخلفاء الراشدين","30 سنة"],["مدة الحضارة العربية الإسلامية","600 سنة"],["تشريع الدستور العراقي الجديد","سنة 2005م"]]},{"k":"sort","q":"صنّف الأشهر الميلادية حسب عدد أيامها:","bins":["31 يومًا","30 يومًا"],"items":[["كانون الثاني",0],["آذار",0],["تموز",0],["كانون الأول",0],["نيسان",1],["حزيران",1],["أيلول",1],["تشرين الثاني",1]]},{"k":"num","q":"ما ترتيب شهر رمضان بين أشهر السنة الهجرية؟","a":"9"},{"k":"fill","q":"التاريخ هو الزمن ___ الذي مرّ بنا.","o":["الماضي","القادم","البعيد عنّا"],"a":0}]},{"id":"u3-l2","title":"العراق: مدن قديمة","pages":"39","e":"🏛️","learn":[{"t":"p","x":"عُرف العراق ببلاد الرافدين، ونشأت فيه مدن ما زالت آثارها باقية، تذكرنا بعظمة الحضارة العراقية."},{"t":"rule","x":"مدينة أور: ظهرت في جنوب العراق قرب مدينة الناصرية الحالية في الألف الثالث قبل الميلاد، وتذكر الروايات أنها مولد نبي الله إبراهيم (عليه السلام)، واشتهرت بمعبد الزقورة الباقية آثاره حتى الآن."},{"t":"rule","x":"مدينة الحضر (مدينة الشمس): تقع جنوب غرب مدينة الموصل الحالية، وما زالت آثارها الضخمة من المعابد والتماثيل والأعمدة تشير إلى مكانتها."},{"t":"p","x":"المحافظة على نظافة الموقع الأثري دليل وعيك الحضاري."}],"q":[{"k":"mcq","q":"اشتهرت مدينة أور بـ:","o":["الثور المجنح","المسلات","الزقورة"],"a":2},{"k":"mcq","q":"تقع مدينة أور قرب مدينة:","o":["الناصرية","أربيل","الموصل"],"a":0},{"k":"mcq","q":"تسمى مدينة الحضر أيضًا:","o":["مدينة الشمس","المدينة المدورة","مدينة السلام"],"a":0},{"k":"tf","q":"تقع مدينة الحضر شرق مدينة الموصل.","a":false,"h":"تقع الحضر جنوب غرب مدينة الموصل."},{"k":"tf","q":"تذكر الروايات أن مدينة أور مولد نبي الله إبراهيم (عليه السلام).","a":true},{"k":"tf","q":"ظهرت مدينة أور في شمال العراق.","a":false,"h":"ظهرت أور في جنوب العراق."},{"k":"match","q":"صِل كل مدينة بما يناسبها:","p":[["أور","معبد الزقورة"],["الحضر","مدينة الشمس"],["الموصل","الحضر جنوبها الغربي"]]},{"k":"fill","q":"يعرف العراق باسم بلاد ___.","o":["الرافدين","الأندلس","الشام"],"a":0},{"k":"sort","q":"صنّف ما يأتي:","bins":["مدينة أور","مدينة الحضر"],"items":[["الزقورة",0],["قرب الناصرية",0],["مولد إبراهيم (عليه السلام)",0],["مدينة الشمس",1],["جنوب غرب الموصل",1],["المعابد والتماثيل والأعمدة",1]]}]},{"id":"u3-l3","title":"المدن الإسلامية","pages":"40-42","e":"🕌","learn":[{"t":"p","x":"بنى المسلمون في العراق مدنًا كثيرة لتكون مراكز إدارية وحضارية، وما زالت قائمة حتى يومنا هذا."},{"t":"rule","x":"مدينة البصرة: أسسها عتبة بن غزوان سنة 14هـ قاعدة إدارية وعسكرية للفتوحات الإسلامية في الشرق والخليج، وتقع اليوم على رأس الخليج العربي، وهي ميناء العراق الوحيد. وفيها ثاني مسجد في الإسلام."},{"t":"rule","x":"مدينة الكوفة: من مدن وسط العراق القديمة، تقع إلى جوار مدينة الحيرة، وأصبحت عاصمة الخلافة الراشدية عندما اتخذها الخليفة الراشدي الرابع الإمام علي بن أبي طالب (عليه السلام) مقرًا له سنة 36هـ، وهي مركز ديني مهم حتى الآن."},{"t":"rule","x":"مدينة بغداد: تسمى المدينة المدورة ومدينة السلام، بناها الخليفة العباسي أبو جعفر المنصور سنة 145هـ على نهر دجلة، واتخذها عاصمة للخلافة العباسية، وهي عاصمة العراق، وأصبحت عام 2013 عاصمة للثقافة العربية."},{"t":"p","x":"من معالم هذه المدن: مسجد الكوفة، ودار الإمارة في الكوفة، والمدرسة المستنصرية في بغداد."}],"q":[{"k":"mcq","q":"أسس مدينة البصرة القائد العربي الإسلامي عتبة بن غزوان سنة:","o":["51هـ","14هـ","31هـ"],"a":1},{"k":"mcq","q":"تسمى مدينة بغداد سابقًا بالمدينة:","o":["المدورة","المثلثة","المربعة"],"a":0},{"k":"mcq","q":"بنى مدينة بغداد الخليفة العباسي:","o":["أبو جعفر المنصور","عتبة بن غزوان","علي بن أبي طالب"],"a":0},{"k":"mcq","q":"ميناء العراق الوحيد هو:","o":["البصرة","الكوفة","بغداد"],"a":0},{"k":"tf","q":"أصبحت الكوفة عاصمة الخلافة الراشدية سنة 53هـ.","a":false,"h":"أصبحت الكوفة عاصمة الخلافة الراشدية سنة 36هـ."},{"k":"tf","q":"بنيت مدينة بغداد على نهر دجلة.","a":true},{"k":"tf","q":"أصبحت بغداد عام 2013 عاصمة للثقافة العربية.","a":true},{"k":"match","q":"صِل كل مدينة بمؤسسها أو من اتخذها مقرًا:","p":[["البصرة","عتبة بن غزوان"],["الكوفة","الإمام علي (عليه السلام)"],["بغداد","أبو جعفر المنصور"]]},{"k":"order","q":"رتّب المدن حسب سنة تأسيسها أو اتخاذها عاصمة، من الأقدم:","o":["البصرة 14هـ","الكوفة 36هـ","بغداد 145هـ"]},{"k":"fill","q":"تقع الكوفة إلى جوار مدينة ___ المعروفة قبل الإسلام.","o":["الحيرة","الحضر","أور"],"a":0},{"k":"num","q":"في أي سنة هجرية بنيت مدينة بغداد؟","a":"145"},{"k":"sort","q":"صنّف ما يأتي:","bins":["البصرة","بغداد"],"items":[["رأس الخليج العربي",0],["ميناء العراق الوحيد",0],["ثاني مسجد في الإسلام",0],["مدينة السلام",1],["المدرسة المستنصرية",1],["عاصمة الخلافة العباسية",1]]}]}]},{"no":4,"title":"الفصل الرابع: العراق بلد الحضارات","lessons":[{"id":"u4-l1","title":"الحضارة السومرية","pages":"43-44","e":"📜","learn":[{"t":"p","x":"نشأت على أرض العراق حضارات عريقة ما زالت آثارها باقية، تذكرنا بتفوق الإنسان العراقي القديم وذكائه."},{"t":"rule","x":"نشأت الحضارة السومرية في جنوب العراق منذ أكثر من سبعة آلاف سنة، وعرفت باسم بلاد سومر."},{"t":"list","title":"أهم ما تميزت به الحضارة السومرية","items":["اختراع الكتابة، ولا سيما الكتابة المسمارية، وسميت بذلك لأن حروفها تشبه المسمار الصغير، فدوّن بها الإنسان أخباره.","بناء الزقورات: نوع من المعابد مرتفع عن سطح الأرض لحمايتها من الفيضان.","تشريع قوانين تنظم حياة الإنسان وعلاقته بالدولة وتضمن حقوقه وحرياته."]},{"t":"p","x":"من آثار السومريين: الألواح الطينية، والقيثارة السومرية."}],"q":[{"k":"mcq","q":"سميت الكتابة القديمة بالكتابة المسمارية لأن حروفها تشبه:","o":["الكرة","المسمار","الفرشاة"],"a":1},{"k":"mcq","q":"نشأت الحضارة السومرية في:","o":["جنوب العراق","شمال العراق","غرب العراق"],"a":0},{"k":"mcq","q":"بنيت الزقورات مرتفعة عن سطح الأرض لحمايتها من:","o":["الفيضان","الرياح","الحيوانات"],"a":0},{"k":"tf","q":"عرفت الحضارة السومرية باسم بلاد سومر.","a":true},{"k":"tf","q":"نشأت الحضارة السومرية منذ مئة سنة فقط.","a":false,"h":"نشأت منذ أكثر من سبعة آلاف سنة."},{"k":"tf","q":"سنّ السومريون قوانين تضمن حقوق الإنسان وحرياته.","a":true},{"k":"fill","q":"الزقورات نوع من ___ يرتفع بناؤها عن سطح الأرض.","o":["المعابد","القصور","الأسواق"],"a":0},{"k":"match","q":"صِل كل أثر سومري بما يناسبه:","p":[["الكتابة المسمارية","حروف تشبه المسمار"],["الزقورة","معبد مرتفع"],["اللوح الطيني","تكتب عليه الأخبار"]]}]},{"id":"u4-l2","title":"الحضارة البابلية","pages":"44-45","e":"🏺","learn":[{"t":"rule","x":"نشأت الحضارة البابلية في وسط العراق في محافظة بابل الحالية قرب مدينة الحلة."},{"t":"rule","x":"حمورابي أشهر ملوك بابل، عرف بتشريع عدد كبير من القوانين نقشت على مسلة عرفت باسم مسلة حمورابي."},{"t":"p","x":"كفلت قوانين حمورابي للإنسان العراقي القديم حقوقه وحرياته الأساسية، مثل حق التملك وحق التقاضي أمام القضاء وحرية التنقل."},{"t":"list","title":"مميزات الحضارة البابلية","items":["بناء معابد كثيرة على أرض بابل من عدة طوابق تقليدًا للمعابد السومرية.","الجنائن المعلقة (الحدائق المعلقة): إحدى عجائب الدنيا السبع، وتتكون من عدة طبقات.","ازدهار علوم الفلك والرياضيات والنحت وصناعة الفخار."]},{"t":"p","x":"من آثار بابل: مسلة حمورابي، وأسد بابل، وبرج بابل، والجنائن المعلقة."},{"t":"p","x":"ينص دستور جمهورية العراق على أن الآثار والمواقع الأثرية والمخطوطات والمسكوكات من الثروات الوطنية."}],"q":[{"k":"mcq","q":"يعد حمورابي أحد ملوك الحضارة:","o":["البابلية","السومرية","الآشورية"],"a":0},{"k":"mcq","q":"نشأت الحضارة البابلية قرب مدينة:","o":["الحلة","الناصرية","الموصل"],"a":0},{"k":"mcq","q":"نقشت قوانين حمورابي على:","o":["مسلة","لوح خشبي","جدار قصر"],"a":0},{"k":"tf","q":"نقشت على مسلة حمورابي عدد كبير من القوانين.","a":true},{"k":"tf","q":"تعد الجنائن المعلقة إحدى عجائب الدنيا السبع.","a":true},{"k":"tf","q":"نشأت الحضارة البابلية في شمال العراق.","a":false,"h":"نشأت في وسط العراق."},{"k":"sort","q":"صنّف ما يأتي:","bins":["حقوق كفلتها قوانين حمورابي","علوم وفنون ازدهرت في بابل"],"items":[["حق التملك",0],["حق التقاضي",0],["حرية التنقل",0],["الفلك",1],["الرياضيات",1],["صناعة الفخار",1]]},{"k":"fill","q":"الجنائن المعلقة تتكون من عدة ___.","o":["طبقات","أنهار","مدن"],"a":0},{"k":"match","q":"صِل كل اسم بما يناسبه:","p":[["حمورابي","أشهر ملوك بابل"],["الجنائن المعلقة","من عجائب الدنيا السبع"],["بابل","وسط العراق"]]}]},{"id":"u4-l3","title":"الحضارة الآشورية","pages":"46","e":"🐂","learn":[{"t":"rule","x":"نشأت الحضارة الآشورية في بلاد آشور شمال العراق قرب ضفاف نهر دجلة، وأشهر مدنها آشور ونينوى، وسميت نسبة إلى الإله آشور."},{"t":"list","title":"مميزات الحضارة الآشورية","items":["فرض القانون على كل الأراضي العراقية والمناطق المجاورة لها.","إقامة دولة مركزية قوية لها جيش قوي يحافظ على أمن الإمبراطورية الآشورية.","بناء القصور الضخمة والأسوار، ولا سيما أسوار نينوى، والثيران المجنحة التي ما زالت آثارها باقية."]}],"q":[{"k":"mcq","q":"نشأت الحضارة الآشورية في:","o":["شمال العراق","جنوب العراق","وسط العراق"],"a":0},{"k":"mcq","q":"من أشهر مدن الحضارة الآشورية:","o":["نينوى","أور","بابل"],"a":0},{"k":"mcq","q":"اشتهرت الحضارة الآشورية بـ:","o":["الثيران المجنحة","الجنائن المعلقة","الكتابة المسمارية أول مرة"],"a":0},{"k":"tf","q":"سميت الحضارة الآشورية نسبة إلى الإله آشور.","a":true},{"k":"tf","q":"كان للدولة الآشورية جيش ضعيف.","a":false,"h":"أقام الآشوريون دولة مركزية قوية لها جيش قوي."},{"k":"tf","q":"نشأت الحضارة الآشورية قرب ضفاف نهر دجلة.","a":true},{"k":"match","q":"صِل كل حضارة بمكان نشأتها:","p":[["السومرية","جنوب العراق"],["البابلية","وسط العراق"],["الآشورية","شمال العراق"]]},{"k":"sort","q":"صنّف ما يأتي حسب الحضارة:","bins":["السومرية","البابلية","الآشورية"],"items":[["الكتابة المسمارية",0],["الزقورات",0],["مسلة حمورابي",1],["الجنائن المعلقة",1],["الثيران المجنحة",2],["أسوار نينوى",2]]},{"k":"order","q":"رتّب الحضارات من الجنوب إلى الشمال حسب مكان نشأتها:","o":["السومرية","البابلية","الآشورية"]}]},{"id":"u4-l4","title":"مراجعة الوحدة","pages":"47","e":"📝","learn":[{"t":"p","x":"نراجع ما تعلمناه في الفصلين الثالث والرابع: المفاهيم التاريخية، والمدن القديمة والإسلامية، وحضارات العراق."},{"t":"list","title":"تذكر","items":["أسس عتبة بن غزوان البصرة سنة 14هـ.","أصبحت الكوفة عاصمة الخلافة الراشدية سنة 36هـ.","بغداد تسمى المدينة المدورة.","تقع الحضر جنوب غرب الموصل."]}],"q":[{"k":"mcq","q":"سميت الكتابة القديمة بالكتابة المسمارية لأن حروفها تشبه:","o":["الكرة","المسمار","الفرشاة"],"a":1},{"k":"mcq","q":"يعد حمورابي أحد ملوك الحضارة:","o":["البابلية","السومرية","الآشورية"],"a":0},{"k":"mcq","q":"اشتهرت مدينة أور بـ:","o":["الثور المجنح","المسلات","الزقورة"],"a":2},{"k":"mcq","q":"تسمى مدينة بغداد سابقًا بالمدينة:","o":["المدورة","المثلثة","المربعة"],"a":0},{"k":"mcq","q":"أسس مدينة البصرة عتبة بن غزوان سنة:","o":["51هـ","14هـ","31هـ"],"a":1},{"k":"mcq","q":"الأسبوع الماضي هو السبعة أيام:","o":["القادمة","الماضية","الحالية"],"a":1},{"k":"tf","q":"تقع مدينة الحضر شرق مدينة الموصل.","a":false},{"k":"tf","q":"نقشت على مسلة حمورابي عدد كبير من القوانين.","a":true},{"k":"tf","q":"أصبحت الكوفة عاصمة الخلافة الراشدية في سنة 53هـ.","a":false,"h":"الصواب: سنة 36هـ."},{"k":"tf","q":"السنة الماضية هي الاثنا عشر شهرًا القادمة.","a":false},{"k":"tf","q":"تتراوح أيام الشهر الهجري (القمري) بين 30 و31 يومًا.","a":false,"h":"تتراوح بين 29 و30 يومًا."},{"k":"tf","q":"تعد الجنائن المعلقة إحدى عجائب الدنيا السبع.","a":true},{"k":"fill","q":"ظهرت مدينة أور في الألف ___ قبل الميلاد.","o":["الثالث","الأول","العاشر"],"a":0},{"k":"match","q":"صِل كل مدينة بما اشتهرت به:","p":[["أور","الزقورة"],["نينوى","الأسوار"],["بابل","الجنائن المعلقة"]]}]}]},{"no":5,"title":"الفصل الخامس: المدرسة","lessons":[{"id":"u5-l1","title":"المدرسة وأهميتها","pages":"48-51","e":"🏫","learn":[{"t":"rule","x":"المدرسة: هي المكان الذي نتعلم فيه التربية والمعارف والعلوم المختلفة لنكون مواطنين صالحين لمجتمعنا في الحاضر والمستقبل."},{"t":"list","title":"تتكون المدرسة من","items":["البناية: الصفوف ومختبرات العلوم وغرف الإدارة وساحة الألعاب والمكتبة والحانوت.","الأسرة المدرسية: المدير ومعاونوه والمعلمون والمعلمات والتلاميذ وموظفو الخدمة والحراس."]},{"t":"p","x":"المحافظة على المدرسة واجب علينا جميعًا."},{"t":"list","title":"أهمية المدرسة في تربية الأجيال","items":["تساعد أسرتنا في تربيتنا على الأخلاق الحميدة والسلوك الحسن.","تعلمنا حب وطننا العراق وتطبيق القوانين واحترام الأنظمة.","القاعدة الأساسية لإعداد العلماء والقادة والأطباء والمحامين والمهندسين."]},{"t":"list","title":"أنشطة المدرسة التربوية","items":["الأنشطة العلمية كالمسابقات العلمية.","الرحلات الترفيهية.","الأنشطة الفنية في الاحتفالات الدينية والوطنية، والمعارض.","الأنشطة الاجتماعية."]},{"t":"p","x":"هذه الأنشطة فرصة لك للتعبير عن أفكارك ومواهبك، وتدخل الفرحة إلى نفسك، وتجعلك أنت وزملاءك جزءًا من المدرسة."}],"q":[{"k":"mcq","q":"المكان الذي نتعلم فيه التربية والمعارف والعلوم هو:","o":["المدرسة","السوق","الملعب"],"a":0},{"k":"mcq","q":"تتكون المدرسة من:","o":["البناية والأسرة المدرسية","الصفوف فقط","التلاميذ فقط"],"a":0},{"k":"mcq","q":"من الأنشطة العلمية في المدرسة:","o":["المسابقات العلمية","الرحلات الترفيهية","المعارض الفنية"],"a":0},{"k":"sort","q":"صنّف ما يأتي:","bins":["من بناية المدرسة","من الأسرة المدرسية"],"items":[["الصفوف",0],["المكتبة",0],["الحانوت",0],["ساحة الألعاب",0],["المدير",1],["المعلمون",1],["التلاميذ",1],["الحراس",1]]},{"k":"tf","q":"المحافظة على المدرسة واجب علينا جميعًا.","a":true},{"k":"tf","q":"المدرسة تعلمنا حب وطننا العراق واحترام الأنظمة.","a":true},{"k":"tf","q":"الأنشطة المدرسية لا تفيد التلميذ في شيء.","a":false,"h":"الأنشطة فرصة للتعبير عن الأفكار والمواهب وتدخل الفرحة إلى النفس."},{"k":"fill","q":"المدرسة هي القاعدة الأساسية لإعداد العلماء و___ والأطباء.","o":["القادة","المسافرين","الباعة المتجولين"],"a":0},{"k":"match","q":"صِل كل نشاط بنوعه:","p":[["المسابقات العلمية","نشاط علمي"],["المعارض","نشاط فني"],["زيارة الأماكن للترفيه","رحلات ترفيهية"]]},{"k":"fill","q":"الأسرة المدرسية تتكون من المدير والمعاونين والمعلمين و___ وموظفي الخدمة.","o":["التلاميذ","السائقين","الباعة"],"a":0}]},{"id":"u5-l2","title":"واجبات التلميذ تجاه مدرسته وزملائه","pages":"52-54","e":"🎒","learn":[{"t":"p","x":"لك حقوق على المدرسة، وللمدرسة حقوق وواجبات عليك، فاحرص على إنجازها."},{"t":"list","title":"من واجبات التلميذ","items":["احترام الأنظمة والقوانين المدرسية.","احترام إدارة المدرسة والمعلمين بالالتزام بنصائحهم وإرشاداتهم.","المحافظة على نظافة المدرسة: الصفوف والساحة والجدران.","احترام الزملاء في الصف والمدرسة.","المحافظة على الأثاث والكتب المدرسية.","المواظبة على الدوام وعدم التغيب.","تحضير الواجبات المدرسية يوميًا."]},{"t":"p","x":"يجب أن تجمعنا الصداقة التي يسودها الاحترام والمحبة والتعاون والتسامح وتقديم المساعدة، وعدم الاعتداء على الزملاء أو إيذائهم."},{"t":"p","x":"تصرف الدولة مبالغ كبيرة لتوفير الرحلات والسبورات والكتب، لذا حافظ على الأثاث ولا تعبث به، وحافظ على كتبك ولا تمزقها."},{"t":"p","x":"التغيب عن المدرسة يؤدي إلى صعوبة فهم المادة وتراكمها، والتغيب دون عذر مشروع يعرضك للمحاسبة واستدعاء والديك."},{"t":"rule","x":"لا تؤجل عمل اليوم إلى الغد، فالتلميذ الذي يحرص على واجباته يصل إلى التفوق والنجاح."},{"t":"p","x":"ينص الإعلان العالمي لحقوق الإنسان على أن جميع الناس يولدون أحرارًا متساوين في الكرامة والحقوق، وعليهم أن يعامل بعضهم بعضًا بروح الإخاء."}],"q":[{"k":"mcq","q":"التلميذ الحريص لا يؤجل عمل اليوم إلى:","o":["الغد","الصباح","المدرسة"],"a":0},{"k":"mcq","q":"التغيب عن المدرسة يؤدي إلى:","o":["صعوبة فهم المادة وتراكمها","التفوق والنجاح","زيادة الفهم"],"a":0},{"k":"mcq","q":"أيّ تصرف يمثل التصرف الصحيح؟","o":["رمي الأوراق في سلة المهملات","رمي الأوراق في ساحة المدرسة","الكتابة على جدران المدرسة"],"a":0},{"k":"tf","q":"من واجبنا تجاه المدرسة العبث بأثاثها.","a":false},{"k":"tf","q":"نرمي الأوساخ والأوراق في سلة المهملات.","a":true},{"k":"tf","q":"عندما ندخل الصف نتدافع مع زملائنا في الدخول.","a":false},{"k":"tf","q":"من صفات التلميذ المتفوق عدم التغيب عن المدرسة.","a":true},{"k":"tf","q":"تصرف الدولة مبالغ كبيرة لتوفير الكتب والرحلات والسبورات.","a":true},{"k":"sort","q":"صنّف التصرفات الآتية:","bins":["تصرف صحيح","تصرف خاطئ"],"items":[["احترام المعلمين",0],["المحافظة على الكتب",0],["زيارة الزميل المريض",0],["تمزيق الكتب",1],["الاعتداء على الزملاء",1],["التغيب دون عذر",1]]},{"k":"fill","q":"الصداقة بين الزملاء يسودها الاحترام والمحبة و___.","o":["التعاون","الخصام","الأنانية"],"a":0},{"k":"match","q":"صِل كل واجب بسببه:","p":[["المحافظة على الأثاث","الدولة تصرف مبالغ كبيرة"],["المواظبة على الدوام","فهم المادة الدراسية"],["تحضير الواجبات يوميًا","عدم تراكم الدروس"]]}]}]},{"no":6,"title":"الفصل السادس: الوطن","lessons":[{"id":"u6-l1","title":"الوطن","pages":"55-58","e":"🌍","learn":[{"t":"rule","x":"الوطن: مساحة معينة من الأرض يعيش عليها مجموعة من السكان تربطهم روابط مشتركة، منها المواطنة واللغة والتاريخ والمصالح المشتركة."},{"t":"p","x":"من حق كل إنسان أن يكون له وطن ينتمي إليه، والانتماء الحقيقي متبادل ويتجاوز السكن وحده."},{"t":"h","x":"يشمل الوطن"},{"t":"list","title":"مكونات الوطن","items":["الأرض: أساس قيام الوطن، فلا تقوم دولة بلا أرض. وأرض العراق متنوعة فيها الجبال والتلال والهضاب والسهول والوديان الغنية بالثروات.","السكان: يعيشون على أرض العراق بمختلف قومياتهم ودياناتهم، مثل العرب والكورد والتركمان والمسيحيين والصابئة المندائيين والشبك والإيزيديين، يحبونه ويدافعون عنه.","المياه: الأنهار والبحيرات داخل حدود الوطن، وفي العراق أعظم نهرين هما دجلة والفرات، ومنهما سمي العراق بلاد الرافدين.","الأجواء (السماء): ما فوق الأرض والمياه من أجواء."]},{"t":"p","x":"يضمن دستور جمهورية العراق الحفاظ على الهوية الإسلامية لغالبية الشعب العراقي، كما يضمن الحقوق الدينية لجميع الأفراد في حرية العقيدة والممارسة الدينية، كالمسيحيين والإيزيديين والصابئة المندائيين."}],"q":[{"k":"mcq","q":"سمي العراق ببلاد الرافدين لوجود نهرين عظيمين هما:","o":["دجلة والفرات","النيل والفرات","دجلة والنيل"],"a":0},{"k":"mcq","q":"لا تقوم دولة بلا:","o":["أرض","جبال","بحر"],"a":0},{"k":"mcq","q":"أيّ مما يأتي من مكونات الوطن؟","o":["الأجواء (السماء)","الحدائق فقط","المدارس فقط"],"a":0},{"k":"tf","q":"الوطن يشمل الأرض والمياه والأجواء فوقها.","a":true},{"k":"tf","q":"يعيش على أرض العراق سكان من قوميات وديانات مختلفة.","a":true},{"k":"tf","q":"من الروابط المشتركة بين سكان الوطن اللغة والتاريخ.","a":true},{"k":"tf","q":"الوطن يقتصر على الأرض فقط.","a":false,"h":"يشمل الوطن الأرض والسكان والمياه والأجواء."},{"k":"sort","q":"صنّف ما يأتي حسب مكون الوطن:","bins":["الأرض","المياه"],"items":[["الجبال",0],["الهضاب",0],["السهول",0],["دجلة",1],["الفرات",1],["البحيرات",1]]},{"k":"fill","q":"يعرف العراق باسم بلاد ___.","o":["الرافدين","الشمس","السلام"],"a":0},{"k":"match","q":"صِل كل مكون من مكونات الوطن بمثاله:","p":[["الأرض","الجبال والسهول"],["السكان","العرب والكورد والتركمان"],["المياه","دجلة والفرات"],["الأجواء","السماء"]]}]},{"id":"u6-l2","title":"التقسيمات الإدارية للعراق","pages":"59-60","e":"🗺️","learn":[{"t":"list","title":"تتكون التقسيمات الإدارية في العراق من","items":["العاصمة","المحافظة","القضاء","الناحية"]},{"t":"rule","x":"العاصمة: المركز الرسمي لوطننا العراق، فيها معظم المؤسسات الحكومية كالوزارات والجامعات، وتقع في وسط العراق. وعاصمة العراق بغداد."},{"t":"rule","x":"المحافظة: إحدى التقسيمات الإدارية، وعددها 18 محافظة، ويدير شؤون كل محافظة شخص يدعى المحافظ."},{"t":"rule","x":"القضاء: تنظيم إداري أصغر من المحافظة، ويدير شؤونه القائمقام."},{"t":"rule","x":"الناحية: تنظيم إداري أصغر من القضاء، ويدير شؤونها مدير الناحية."},{"t":"rule","x":"المجالس المحلية: مجالس خدمية ينتخب أعضاؤها من أهالي المنطقة بصورة ديمقراطية، وتقدم خدماتها لأهالي المدن والأقضية والنواحي، ويرأس كل مجلس رئيس المجلس المحلي."}],"q":[{"k":"num","q":"كم عدد محافظات العراق؟","a":"18"},{"k":"mcq","q":"يدير شؤون المحافظة شخص يسمى:","o":["المحافظ","القائمقام","مدير الناحية"],"a":0},{"k":"mcq","q":"يدير شؤون القضاء شخص يسمى:","o":["القائمقام","المحافظ","رئيس المجلس المحلي"],"a":0},{"k":"mcq","q":"عاصمة العراق هي:","o":["بغداد","البصرة","الموصل"],"a":0},{"k":"match","q":"صِل كل تقسيم إداري بمن يديره:","p":[["المحافظة","المحافظ"],["القضاء","القائمقام"],["الناحية","مدير الناحية"],["المجلس المحلي","رئيس المجلس المحلي"]]},{"k":"order","q":"رتّب التقسيمات الإدارية من الأكبر إلى الأصغر:","o":["المحافظة","القضاء","الناحية"]},{"k":"tf","q":"يتم انتخاب أعضاء المجالس المحلية من أشخاص خارج المنطقة.","a":false,"h":"ينتخب أعضاؤها من أهالي المنطقة."},{"k":"tf","q":"تقع العاصمة بغداد في وسط العراق.","a":true},{"k":"tf","q":"الناحية تنظيم إداري أكبر من القضاء.","a":false,"h":"الناحية أصغر من القضاء."},{"k":"fill","q":"توجد في ___ معظم المؤسسات الحكومية كالوزارات والجامعات.","o":["العاصمة","الناحية","القرية"],"a":0}]},{"id":"u6-l3","title":"حقوق المواطن وواجباته","pages":"60-62","e":"🤝","learn":[{"t":"list","title":"أحب وطني لأنه الأرض التي","items":["أعيش فيها مع أبناء شعبي، وعاش عليها آباؤنا وأجدادنا.","بنيت عليها حضارتنا وأصولنا.","تمدنا بالخيرات الوفيرة."]},{"t":"p","x":"لكل مواطن حرية اختيار السكن وتغييره، ولا يجوز لأحد اقتحامه إلا بإذن رسمي وبعلم صاحبه."},{"t":"list","title":"خدمات يقدمها الوطن","items":["التربية والتعليم: من حق كل طفل أن يتعلم، ويقدم الوطن التعليم المجاني لكل المراحل الدراسية.","الخدمات الصحية: من حق كل مواطن أن يتمتع بها، ويوفر الوطن العلاج المجاني في المراكز الصحية والمستشفيات.","الخدمات الاقتصادية: توفير فرص العمل لكل المواطنين، ولكل إنسان حرية اختيار عمله دون إجبار."]},{"t":"rule","x":"المواطن: هو الشخص الذي يعيش على أرض الوطن ويحمل جنسيته ويخلص له ويقدم التضحيات في سبيله."},{"t":"p","x":"من واجبات المواطن حماية وطنه والدفاع عنه من المفسدين والمخربين. وواجبك أنت: القيام بواجباتك المدرسية وعدم إهمال دروسك والمحافظة على نجاحك المستمر."},{"t":"rule","x":"لكل مواطن حقوق، وعليه واجبات تجاه وطنه."}],"q":[{"k":"mcq","q":"الشخص الذي يعيش على أرض الوطن ويحمل جنسيته ويخلص له هو:","o":["المواطن","السائح","الزائر"],"a":0},{"k":"mcq","q":"يقدم الوطن التعليم:","o":["المجاني لكل المراحل","للأغنياء فقط","للمرحلة الابتدائية فقط"],"a":0},{"k":"mcq","q":"من واجباتك تجاه وطنك وأنت تلميذ:","o":["القيام بواجباتك المدرسية","إهمال دروسك","الغياب عن المدرسة"],"a":0},{"k":"tf","q":"من حق كل مواطن أن يتمتع بالخدمات الصحية.","a":true},{"k":"tf","q":"يجوز لأي أحد اقتحام بيت المواطن دون إذن.","a":false,"h":"لا يجوز اقتحامه إلا بإذن رسمي وبعلم صاحبه."},{"k":"tf","q":"لكل إنسان حرية اختيار عمله.","a":true},{"k":"sort","q":"صنّف ما يأتي:","bins":["حق للمواطن","واجب على المواطن"],"items":[["التعليم المجاني",0],["العلاج المجاني",0],["فرصة العمل",0],["الدفاع عن الوطن",1],["حماية الوطن من المخربين",1],["المحافظة على النجاح",1]]},{"k":"match","q":"صِل كل خدمة بمثالها:","p":[["التربية والتعليم","التعليم المجاني"],["الخدمات الصحية","المراكز الصحية"],["الخدمات الاقتصادية","فرص العمل"]]},{"k":"fill","q":"لكل مواطن حقوق، وعليه ___ تجاه وطنه.","o":["واجبات","ألعاب","رحلات"],"a":0}]},{"id":"u6-l4","title":"مراجعة الوحدة","pages":"63","e":"📝","learn":[{"t":"p","x":"نراجع ما تعلمناه في الفصلين الخامس والسادس: المدرسة وواجباتنا نحوها، والوطن وتقسيماته الإدارية، وحقوق المواطن وواجباته."},{"t":"list","title":"تذكر","items":["المدرسة مكان التعلم.","الأسرة المدرسية من المدير والمعاونين والمعلمين والتلاميذ وموظفي الخدمة.","يدير المحافظة المحافظ.","سمي العراق بلاد الرافدين."]}],"q":[{"k":"fill","q":"المدرسة هي المكان الذي ___ فيه التربية ومختلف العلوم والمعارف.","o":["نتعلم","نلعب","ننام"],"a":0},{"k":"fill","q":"التلميذ الحريص لا يؤجل عمل اليوم إلى ___.","o":["الغد","الأمس","المساء"],"a":0},{"k":"fill","q":"سمي العراق ببلاد ___.","o":["الرافدين","الشام","الأندلس"],"a":0},{"k":"mcq","q":"يدير أعمال المحافظة شخص يسمى:","o":["المحافظ","القائمقام","المدير"],"a":0},{"k":"tf","q":"المعلمون يحبون تلاميذهم ويعطفون عليهم.","a":true},{"k":"tf","q":"من واجبنا تجاه المدرسة العبث بأثاثها.","a":false},{"k":"tf","q":"عندما يمرض أحد زملائنا نقوم بزيارته.","a":true},{"k":"tf","q":"أفضل الأعمال التي نقوم بها هي الأعمال الجماعية التعاونية.","a":true},{"k":"tf","q":"من حق كل مواطن أن يتمتع بالخدمات الصحية.","a":true},{"k":"tf","q":"يتم انتخاب أعضاء المجالس المحلية من أشخاص خارج المنطقة.","a":false},{"k":"sort","q":"أيّ مما يأتي من واجباتك تجاه وطنك؟","bins":["من واجباتي","ليس من واجباتي"],"items":[["القيام بواجباتي المدرسية",0],["المحافظة على نجاحي",0],["الدفاع عن وطني",0],["إهمال دروسي",1],["إتلاف الممتلكات العامة",1]]},{"k":"match","q":"صِل كل جزء بما يتكون منه:","p":[["بناية المدرسة","الصفوف والمكتبة"],["الأسرة المدرسية","المدير والمعلمون"],["الوطن","الأرض والسكان"]]}]}]}],"title":"الاجتماعيات","color":"#a0522d","color2":"#1098ad","soft":"#fff4e6","gradeName":"الصف الرابع الابتدائي","digits":"ar"};</script>
+<script>/* Copyright (c) 2026 Prof. Dr. Imad Mohammed Farhan Aldulaimi (GitHub: imadmfas). All rights reserved.
+ * حقوق الملكية الفكرية محفوظة © 2026 — المؤلف والمطوّر: أ.د. عماد محمد فرحان الدليمي
+ * محرك كتب الألعاب للصفوف الابتدائية (الثاني إلى الخامس) في «اللوح المحاور».
+ * البيانات في window.BOOK، والتقدّم في localStorage على مفتاح kg-prog-<id> بالصيغة التي تقرؤها البوابة. */
+(() => {
+'use strict';
+const B = window.BOOK;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const IND = B.digits !== 'latin';
+const dg = (s) => (IND ? String(s).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(s));
+const AR = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const latin = (s) => /[A-Za-z]/.test(s || '') && !/[؀-ۿ]/.test(s || '');
+const T = (s) => { const t = dg(esc(s)); return latin(s) ? `<span class="en">${t}</span>` : t; };
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const EN = B.subject === 'english';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+const PK = 'kg-prog-' + B.id, SK = 'pg-settings', CK = 'pg-coins';
+let prog = store.get(PK, {});
+let sets = Object.assign({ sound: true, voice: true, calm: false, big: false }, store.get(SK, {}));
+const saveSets = () => { store.set(SK, sets); document.body.classList.toggle('calm', sets.calm); document.body.classList.toggle('big', sets.big); };
+const AVATARS = [['🦁', '#ffe8cc'], ['🐯', '#fff3bf'], ['🐼', '#e9ecef'], ['🦊', '#ffe3e3'], ['🐰', '#f3d9fa'], ['🐢', '#d3f9d8'], ['🦉', '#e5dbff'], ['🐬', '#d0ebff'], ['🐝', '#fff9db'], ['🦋', '#c5f6fa'], ['🚀', '#dbe4ff'], ['⭐', '#fff0f6']];
+let profile = store.get('allawh-profile', null);
+
+/* ---------- الأصوات ---------- */
+let AC = null;
+const beep = (f, d = 0.12, type = 'sine', vol = 0.12, to = null, delay = 0) => {
+  if (!sets.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + delay;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+  } catch (e) {}
+};
+const SFX = {
+  tap: () => beep(660, 0.06, 'triangle', 0.07),
+  ok: () => [784, 988, 1319].forEach((f, i) => beep(f, 0.16, 'sine', 0.1, null, i * 0.07)),
+  no: () => { beep(220, 0.18, 'sawtooth', 0.05, 150); },
+  pop: () => { beep(900, 0.08, 'square', 0.05, 200); },
+  win: () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => beep(f, 0.22, 'triangle', 0.09, null, i * 0.1)),
+  coin: () => { beep(988, 0.08, 'square', 0.05); beep(1319, 0.2, 'square', 0.05, null, 0.08); },
+  whoosh: () => beep(300, 0.25, 'sine', 0.05, 1200),
+};
+// نطق النصوص بصوت الجهاز. الآيات لا تُنطق آليًا أبدًا: لها تسجيل الشيخ عبد الباسط عبد الصمد.
+const Voice = {
+  audio: new Audio(),
+  stop() { try { speechSynthesis.cancel(); } catch (e) {} try { this.audio.pause(); } catch (e) {} },
+  say(text, lang) {
+    if (!sets.voice || !text || !window.speechSynthesis) return;
+    this.stop();
+    const clean = String(text).replace(/___+/g, lang === 'en' ? ' blank ' : ' فراغ ').replace(/[﴿﴾«»]/g, '');
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = lang === 'en' ? 'en-US' : 'ar-SA';
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find((x) => x.lang && x.lang.toLowerCase().startsWith(lang === 'en' ? 'en' : 'ar') && /female|zira|salma|laila|hoda|mariam|samantha|google/i.test(x.name)) || vs.find((x) => x.lang && x.lang.toLowerCase().startsWith(lang === 'en' ? 'en' : 'ar'));
+    if (v) u.voice = v;
+    u.rate = lang === 'en' ? 0.85 : 0.9;
+    try { speechSynthesis.speak(u); } catch (e) {}
+  },
+  auto(text) { this.say(text, latin(text) ? 'en' : 'ar'); },
+  file(src) { this.stop(); this.audio.src = src; const p = this.audio.play(); if (p && p.catch) p.catch(() => {}); },
+};
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+
+/* ---------- التقدّم ---------- */
+const lessons = [];
+B.units.forEach((u, ui) => u.lessons.forEach((l, li) => { l._u = ui; l._i = li; lessons.push(l); }));
+const starsOf = (id) => ((prog[id] && prog[id].stars) || []).length;
+const totalStars = () => Object.values(prog).reduce((n, x) => n + ((x && x.stars) || []).length, 0);
+const maxStars = () => (lessons.length + B.units.length) * 3;
+const coins = () => store.get(CK, 0);
+const addCoins = (n) => store.set(CK, coins() + n);
+const level = () => 1 + Math.floor(totalStars() / 12);
+function record(id, stars) {
+  const old = starsOf(id);
+  if (stars > old) prog[id] = { stars: Array(stars).fill(1), t: Date.now() };
+  else prog[id] = Object.assign(prog[id] || {}, { t: Date.now(), stars: (prog[id] && prog[id].stars) || [] });
+  store.set(PK, prog);
+  return Math.max(0, stars - old);
+}
+const nextLesson = () => lessons.find((l) => !starsOf(l.id)) || null;
+
+/* ---------- العوالم ---------- */
+const WORLDS = [
+  { n: 'الغابة المسحورة', e: '🌳', bg: 'linear-gradient(160deg,#d3f9d8,#8ce99a)', c: '#2b8a3e', d: ['🌲', '🍄', '🦋', '🌼'] },
+  { n: 'مملكة البحر', e: '🐠', bg: 'linear-gradient(160deg,#d0ebff,#74c0fc)', c: '#1971c2', d: ['🐚', '🐙', '🫧', '🐳'] },
+  { n: 'مدينة الفضاء', e: '🚀', bg: 'linear-gradient(160deg,#dbe4ff,#9775fa)', c: '#5f3dc4', d: ['🪐', '⭐', '🌙', '☄️'] },
+  { n: 'واحة الصحراء', e: '🐪', bg: 'linear-gradient(160deg,#fff3bf,#ffc078)', c: '#d9480f', d: ['🌴', '🏜️', '☀️', '🦂'] },
+  { n: 'مملكة الحلوى', e: '🍭', bg: 'linear-gradient(160deg,#fff0f6,#faa2c1)', c: '#c2255c', d: ['🍬', '🧁', '🍩', '🍓'] },
+  { n: 'القلعة الملكية', e: '🏰', bg: 'linear-gradient(160deg,#f3f0ff,#b197fc)', c: '#6741d9', d: ['👑', '🛡️', '🗝️', '🚩'] },
+  { n: 'جبال الثلج', e: '⛄', bg: 'linear-gradient(160deg,#e3fafc,#99e9f2)', c: '#0c8599', d: ['❄️', '🏔️', '🐧', '🎿'] },
+  { n: 'وادي الديناصورات', e: '🦕', bg: 'linear-gradient(160deg,#ebfbee,#c0eb75)', c: '#5c940d', d: ['🦖', '🌋', '🥚', '🌿'] },
+  { n: 'جزيرة الكنز', e: '🏝️', bg: 'linear-gradient(160deg,#fff9db,#ffe066)', c: '#e67700', d: ['💰', '🦜', '⚓', '🗺️'] },
+  { n: 'مدينة العلوم', e: '🔭', bg: 'linear-gradient(160deg,#e7f5ff,#a5d8ff)', c: '#1864ab', d: ['🔬', '🧪', '⚙️', '💡'] },
+  { n: 'حديقة الأزهار', e: '🌷', bg: 'linear-gradient(160deg,#fff5f5,#ffc9c9)', c: '#e03131', d: ['🌸', '🐞', '🌻', '🐝'] },
+  { n: 'جزر السحاب', e: '☁️', bg: 'linear-gradient(160deg,#f8f9fa,#d0bfff)', c: '#7048e8', d: ['🌈', '🎈', '🕊️', '☁️'] },
+];
+const QUIET = B.subject === 'islamic';
+const worldOf = (ui) => WORLDS[(ui + (B.worldShift || 0)) % WORLDS.length];
+
+/* ---------- الواجهة العامة ---------- */
+const app = $('#app');
+function topbar(title, back) {
+  return `<div class="top">${back ? `<button class="ib" data-go="${back}" aria-label="رجوع">➡️</button>` : ''}<span class="ttl">${esc(title)}</span>
+  <span class="chip st">⭐ ${AR(totalStars())}</span><span class="chip co">🪙 ${AR(coins())}</span>
+  <button class="ib" id="snd" aria-label="الصوت">${sets.voice ? '🔊' : '🔇'}</button><button class="ib" id="opt" aria-label="الإعدادات">⚙️</button></div>`;
+}
+function bindTop() {
+  app.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => { SFX.tap(); Voice.stop(); location.hash = b.dataset.go; }));
+  const s = $('#snd'); if (s) s.onclick = () => { sets.voice = !sets.voice; sets.sound = sets.voice; saveSets(); s.textContent = sets.voice ? '🔊' : '🔇'; if (!sets.voice) Voice.stop(); };
+  const o = $('#opt'); if (o) o.onclick = openSettings;
+}
+function avHTML() {
+  const [e, bg] = AVATARS[(profile && profile.av) || 0] || AVATARS[0];
+  return `<span class="av" style="--bg:${bg}">${e}</span>`;
+}
+function confetti(n = 26) {
+  if (sets.calm || QUIET) return;
+  const E = ['🎉', '⭐', '✨', '🎈', '🌟', '💫', '🍬'];
+  for (let i = 0; i < n; i++) {
+    const c = el('span', 'conf', E[i % E.length]);
+    c.style.left = Math.random() * 100 + 'vw'; c.style.animationDelay = Math.random() * 0.5 + 's'; c.style.fontSize = 16 + Math.random() * 20 + 'px';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
+  }
+}
+function flash(text, col) { const f = el('div', 'feedback', text); if (col) f.style.color = col; document.body.appendChild(f); setTimeout(() => f.remove(), 950); }
+const PRAISE = EN ? ['Great!', 'Well done!', 'Super!', 'Excellent!'] : ['أحسنت!', 'رائع!', 'ممتاز!', 'بطل!', 'مذهل!'];
+const TRY = EN ? 'Try again' : 'حاول مرة أخرى';
+
+/* ---------- الخريطة ---------- */
+function viewMap() {
+  const nx = nextLesson();
+  const ts = totalStars(), lv = level();
+  let h = topbar(B.title + ' — ' + B.gradeName, '');
+  h += `<div class="hero">${avHTML()}<div style="flex:1;position:relative;z-index:1"><h1>${profile ? 'أهلًا ' + esc(profile.name) : 'أهلًا بك يا بطل'}!</h1>
+    <p>${esc(B.title)} · ${esc(B.gradeName)}</p>
+    <div class="lv"><span class="chip">🏅 المستوى ${AR(lv)}</span><span class="chip st">⭐ ${AR(ts)} من ${AR(maxStars())}</span></div>
+    <div class="xpbar"><i style="width:${Math.min(100, Math.round((ts / maxStars()) * 100))}%"></i></div></div></div>
+    <div class="row" style="margin-top:0">${nx ? `<button class="btn go" data-go="#/s/${nx.id}">▶ تابع: ${esc(nx.title)}</button>` : '<span class="chip st">🏆 أنهيت كل المراحل!</span>'}<button class="btn alt" data-go="#/bag">🎒 حقيبتي</button>${profile ? '' : '<button class="btn alt" id="mkp">✏️ اكتب اسمك</button>'}</div>`;
+  B.units.forEach((u, ui) => {
+    const w = worldOf(ui);
+    const done = u.lessons.filter((l) => starsOf(l.id)).length;
+    h += `<section class="world" style="--wbg:${w.bg}" id="w${ui}">
+      ${w.d.map((d, i) => `<span class="deco" style="top:${15 + ((i * 23) % 70)}%;${i % 2 ? 'left' : 'right'}:${4 + ((i * 7) % 12)}%;animation-delay:${i * 0.7}s">${d}</span>`).join('')}
+      <div class="wh"><span class="we">${w.e}</span><div><b>${esc(u.title)}</b><small>${w.n}</small></div><span class="ring">${AR(done)} / ${AR(u.lessons.length)}</span></div>
+      <div class="path">`;
+    u.lessons.forEach((l, li) => {
+      const s = starsOf(l.id), off = [0, 60, 0, -60][li % 4];
+      const isNext = nx && nx.id === l.id;
+      h += `<a class="node ${s ? 'done' : ''} ${isNext ? 'cur' : ''}" href="#/s/${l.id}" style="--nc:${w.c};transform:translateX(${off}px)">
+        ${isNext ? `<span class="me">${AVATARS[(profile && profile.av) || 0][0]}</span>` : ''}
+        <span class="dot"><span class="n">${AR(li + 1)}</span>${l.e || w.e}</span>
+        <span class="stars">${[1, 2, 3].map((k) => `<span class="${k <= s ? 'on' : ''}">★</span>`).join('')}</span>
+        <span class="nt">${T(l.title)}</span></a>`;
+    });
+    const bs = starsOf('boss' + ui);
+    h += `<a class="node boss ${bs ? 'done' : ''}" href="#/b/${ui}" style="--nc:#e67700"><span class="dot">${bs ? '🏆' : '👑'}</span>
+      <span class="stars">${[1, 2, 3].map((k) => `<span class="${k <= bs ? 'on' : ''}">★</span>`).join('')}</span><span class="nt">تحدّي ${esc(w.n)}</span></a></div></section>`;
+  });
+  h += `<p class="foot">${esc(B.sourceNote || '')}<br>إعداد البروفيسور عماد محمد فرحان، باستعمال المساعد الذكي كلاود (Claude)</p>`;
+  app.innerHTML = h; bindTop();
+  const m = $('#mkp'); if (m) m.onclick = openProfile;
+  app.querySelectorAll('.path').forEach(drawPath);
+  if (nx && !sessionStorage.getItem('pg-scrolled-' + B.id)) { sessionStorage.setItem('pg-scrolled-' + B.id, 1); const n = app.querySelector('.node.cur'); if (n) setTimeout(() => n.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300); }
+}
+function drawPath(p) {
+  const nodes = [...p.querySelectorAll('.dot')]; if (nodes.length < 2) return;
+  const r0 = p.getBoundingClientRect();
+  const pts = nodes.map((d) => { const r = d.getBoundingClientRect(); return [r.left - r0.left + r.width / 2, r.top - r0.top + r.height / 2]; });
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const my = (y0 + y1) / 2; d += ` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; }
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'line');
+  s.innerHTML = `<path d="${d}" fill="none" stroke="#ffffffcc" stroke-width="14" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#00000030" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+  p.prepend(s);
+}
+
+/* ---------- الحقيبة: الملصقات والكؤوس ---------- */
+function viewBag() {
+  let h = topbar('🎒 حقيبتي', '#/');
+  const got = lessons.filter((l) => starsOf(l.id));
+  h += `<div class="hero">${avHTML()}<div style="position:relative;z-index:1"><h1>حقيبة ${profile ? esc(profile.name) : 'البطل'}</h1><p>${AR(got.length)} ملصقًا من ${AR(lessons.length)} · ${AR(B.units.filter((u, ui) => starsOf('boss' + ui)).length)} كأسًا من ${AR(B.units.length)}</p></div></div>`;
+  B.units.forEach((u, ui) => {
+    const w = worldOf(ui), bs = starsOf('boss' + ui);
+    h += `<div class="card"><h3>${w.e} ${esc(u.title)}</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${u.lessons.map((l) => {
+      const s = starsOf(l.id);
+      return `<a href="#/s/${l.id}" title="${esc(l.title)}" style="width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;background:${s ? '#fff9db' : '#f1f3f5'};box-shadow:0 4px 0 ${s ? '#f0c419' : '#dee2e6'};${s ? '' : 'filter:grayscale(1);opacity:.45'}">${l.e || w.e}</a>`;
+    }).join('')}<a href="#/b/${ui}" style="width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;background:${bs ? '#ffe066' : '#f1f3f5'};${bs ? '' : 'filter:grayscale(1);opacity:.45'}">🏆</a></div></div>`;
+  });
+  app.innerHTML = h; bindTop(); window.scrollTo(0, 0);
+}
+
+/* ---------- المرحلة: تعلّم ---------- */
+function learnCard(c) {
+  const say = (t, lang) => `<button class="say" data-say="${esc(t)}" data-lang="${lang || (latin(t) ? 'en' : 'ar')}" aria-label="استمع">🔊</button>`;
+  switch (c.t) {
+    case 'ayah': {
+      const txt = c.text || '';
+      return `<div class="card ayah">${txt}<button class="say" data-ayah="${esc((c.files || []).join(','))}" aria-label="استمع إلى التلاوة">🔊</button><span class="rec">${esc(c.ref || '')} — بصوت الشيخ عبد الباسط عبد الصمد</span></div>`;
+    }
+    case 'word': return `<div class="card word">${say(c.w + '. ' + (c.d || ''))}<b>${T(c.w)}</b><span>${T(c.d || '')}</span></div>`;
+    case 'rule': return `<div class="card rule p">${say(c.x)}${T(c.x)}</div>`;
+    case 'eg': return `<div class="card eg p">${say(c.x)}${T(c.x)}</div>`;
+    case 'en': return `<div class="card en p">${say(c.x, 'en')}<span class="en">${esc(c.x)}</span>${c.ar ? `<span class="ar">${T(c.ar)}</span>` : ''}</div>`;
+    case 'list': return `<div class="card list p">${say((c.title || '') + '. ' + (c.items || []).join('. '))}${c.title ? `<h3>${T(c.title)}</h3>` : ''}<ul>${(c.items || []).map((x) => `<li>${T(x)}</li>`).join('')}</ul></div>`;
+    case 'table': return `<div class="card tablec">${c.title ? `<h3>${T(c.title)}</h3>` : ''}<table>${c.head ? `<tr>${c.head.map((x) => `<th>${T(x)}</th>`).join('')}</tr>` : ''}${(c.rows || []).map((r) => `<tr>${r.map((x) => `<td>${T(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    case 'h': return `<h3 style="margin:16px 4px 8px;font-size:21px">${T(c.x)}</h3>`;
+    default: return `<div class="card p">${say(c.x || '')}${T(c.x || '')}</div>`;
+  }
+}
+function bindSay(root) {
+  root.querySelectorAll('[data-say]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); SFX.tap(); Voice.say(b.dataset.say, b.dataset.lang); }));
+  root.querySelectorAll('[data-ayah]').forEach((b) => (b.onclick = (e) => {
+    e.stopPropagation(); const fs = b.dataset.ayah.split(',').filter(Boolean); let i = 0;
+    const next = () => { if (i >= fs.length) return; Voice.file('audio/' + fs[i++]); Voice.audio.onended = next; };
+    Voice.audio.onended = null; next();
+  }));
+}
+function viewStage(id, tab) {
+  const l = lessons.find((x) => x.id === id); if (!l) return viewMap();
+  const w = worldOf(l._u), s = starsOf(l.id);
+  const hasLearn = l.learn && l.learn.length;
+  tab = tab || (hasLearn ? 'learn' : 'play');
+  let h = topbar(B.title, '#/');
+  h += `<div class="stagehead"><span class="em">${l.e || w.e}</span><div><h2>${T(l.title)}</h2><small>${esc(B.units[l._u].title)}${l.pages ? ' · صفحات الكتاب ' + dg(l.pages) : ''}</small>
+    <div class="stars">${[1, 2, 3].map((k) => `<span class="${k <= s ? 'on' : ''}">★</span>`).join('')}</div></div></div>`;
+  if (hasLearn) h += `<div class="tabs"><button aria-pressed="${tab === 'learn'}" data-tab="learn">📖 تعلّم</button><button aria-pressed="${tab === 'play'}" data-tab="play">🎮 العب (${AR(l.q.length)})</button></div>`;
+  if (tab === 'learn') {
+    h += `<div id="learn">${l.learn.map(learnCard).join('')}</div><div class="row"><button class="btn go" id="toPlay">🎮 هيا نلعب</button></div>`;
+  } else {
+    h += `<div class="card" style="text-align:center"><div style="font-size:60px">${w.e}</div><b style="font-size:22px">${AR(l.q.length)} ${l.q.length > 10 ? 'تحديًا' : 'تحديات'} في ${esc(w.n)}</b>
+      <p style="margin:6px 0">أجب من المحاولة الأولى لتجمع ثلاث نجوم ⭐⭐⭐</p><button class="btn go" id="start">▶ ابدأ اللعب</button></div>`;
+  }
+  app.innerHTML = h; bindTop(); bindSay(app);
+  app.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { SFX.tap(); Voice.stop(); viewStage(id, b.dataset.tab); }));
+  const tp = $('#toPlay'); if (tp) tp.onclick = () => { SFX.whoosh(); Voice.stop(); play(l.q, { id: l.id, title: l.title, back: '#/s/' + l.id, next: true, l }); };
+  const st = $('#start'); if (st) st.onclick = () => { SFX.whoosh(); play(l.q, { id: l.id, title: l.title, back: '#/s/' + l.id, next: true, l }); };
+  window.scrollTo(0, 0);
+}
+function viewBoss(ui) {
+  const u = B.units[ui]; if (!u) return viewMap();
+  const pool = shuffle(u.lessons.flatMap((l) => l.q.filter((q) => q.k !== 'match' && q.k !== 'sort')));
+  const qs = pool.slice(0, Math.min(10, pool.length));
+  play(qs, { id: 'boss' + ui, title: 'تحدّي ' + worldOf(ui).n, back: '#/', boss: true });
+}
+
+/* ---------- اللعب ---------- */
+let run = null;
+function play(qs, meta) {
+  run = { qs, meta, i: 0, perfect: 0, wrong: 0 };
+  location.hash = '#/p';
+}
+function viewPlay() {
+  if (!run) return viewMap();
+  const { qs, i } = run;
+  if (i >= qs.length) return finish();
+  const q = qs[i];
+  let h = topbar(run.meta.title, run.meta.back);
+  h += `<div class="playtop"><div class="prog"><i style="width:${Math.round((i / qs.length) * 100)}%"></i></div><b>${AR(i + 1)} / ${AR(qs.length)}</b></div><div class="qbox" id="qb"></div><div class="nextbar hide" id="nx"><button class="btn go">${EN ? 'Next ◀' : 'التالي ◀'}</button></div>`;
+  app.innerHTML = h; bindTop();
+  const box = $('#qb');
+  const ctx = { tries: 0, box, done: (first) => answered(q, first) };
+  (TPL[q.k] || TPL.mcq)(q, box, ctx);
+  bindSay(box);
+  if (sets.voice) setTimeout(() => { const qt = q.say || q.q; if (qt && run && run.qs[run.i] === q) Voice.auto(qt); }, 350);
+  window.scrollTo(0, 0);
+}
+function answered(q, first) {
+  if (first) { run.perfect++; SFX.ok(); flash(PRAISE[Math.floor(Math.random() * PRAISE.length)], '#2b8a3e'); confetti(10); }
+  else { run.wrong++; SFX.ok(); }
+  if (q.h) { const e = el('div', 'expl', '💡 ' + T(q.h)); $('#qb').appendChild(e); }
+  const nx = $('#nx'); nx.classList.remove('hide');
+  nx.querySelector('button').onclick = () => { SFX.tap(); Voice.stop(); run.i++; viewPlay(); };
+}
+function finish() {
+  const { qs, perfect, meta } = run;
+  const miss = qs.length - perfect;
+  const stars = miss <= Math.max(1, Math.round(qs.length * 0.1)) ? 3 : miss <= Math.round(qs.length * 0.35) ? 2 : 1;
+  const gained = record(meta.id, stars);
+  const c = stars * 5 + gained * 5 + (meta.boss ? 10 : 0); addCoins(c);
+  const nl = meta.l ? lessons[lessons.indexOf(meta.l) + 1] : null;
+  let h = topbar(meta.title, '#/');
+  h += `<div class="result"><div class="big">${meta.boss ? '🏆' : stars === 3 ? '🥇' : stars === 2 ? '🥈' : '🥉'}</div>
+    <div class="stars">${[1, 2, 3].map((k) => `<span class="${k <= stars ? 'on' : ''}">★</span>`).join('')}</div>
+    <h2>${stars === 3 ? 'مذهل! ثلاث نجوم' : stars === 2 ? 'رائع! نجمتان' : 'أحسنت! نجمة'}${profile ? ' يا ' + esc(profile.name) : ''}</h2>
+    <p>أجبت ${AR(perfect)} من ${AR(qs.length)} من المحاولة الأولى · ربحت 🪙 ${AR(c)}</p>
+    ${meta.l && meta.l.e ? `<div class="card" style="display:inline-block;padding:10px 26px"><span style="font-size:48px">${meta.l.e}</span><br><b>ملصق جديد في حقيبتك</b></div>` : ''}
+    <div class="row">${nl ? `<button class="btn go" data-go="#/s/${nl.id}">▶ المرحلة التالية</button>` : ''}<button class="btn alt" id="again">🔁 العب مرة أخرى</button><button class="btn alt" data-go="#/">🗺️ الخريطة</button></div></div>`;
+  app.innerHTML = h; bindTop(); SFX.win(); confetti(40);
+  if (sets.voice) Voice.say(stars === 3 ? 'مذهل! ثلاث نجوم' : 'أحسنت!', 'ar');
+  $('#again').onclick = () => { run = { qs: shuffle(qs), meta, i: 0, perfect: 0, wrong: 0 }; viewPlay(); };
+  run = null; history.replaceState(null, '', '#/r');
+}
+
+/* ---------- القوالب ---------- */
+const qHead = (q, tag) => `<span class="qtag">${tag}</span><button class="say" data-say="${esc(q.say || q.q || '')}" data-lang="${latin(q.say || q.q) ? 'en' : 'ar'}" aria-label="استمع">🔊</button>${q.q ? `<div class="qtext ${latin(q.q) ? 'en' : ''}">${T(q.q)}</div>` : ''}`;
+const COLORS = ['#e64980', '#4c6ef5', '#12b886', '#fd7e14', '#7950f2', '#f59f00'];
+function wrongFx(node, ctx) { ctx.tries++; SFX.no(); node.classList.add('shake'); setTimeout(() => node.classList.remove('shake'), 460); if (ctx.tries === 1) flash(TRY, '#c92a2a'); }
+const TPL = {
+  mcq(q, box, ctx) {
+    const skin = q.o.every((o) => String(o).length <= 18) && q.o.length <= 4 ? ['bal', 'cards', 'chest'][Math.floor(Math.random() * 3)] : 'cards';
+    const tag = skin === 'bal' ? '🎈 فرقع البالون الصحيح' : skin === 'chest' ? '💎 افتح الصندوق الصحيح' : '👆 اختر الجواب';
+    box.innerHTML = qHead(q, EN ? (skin === 'bal' ? '🎈 Pop the right balloon' : '👆 Choose') : tag);
+    const order = shuffle(q.o.map((o, i) => i));
+    const wrap = el('div', skin === 'bal' ? 'balloons' : 'opts');
+    order.forEach((oi, k) => {
+      const b = el('button', skin === 'bal' ? 'bal' : skin === 'chest' ? 'chest' : 'opt' + (latin(q.o[oi]) ? ' en' : ''), T(q.o[oi]));
+      if (skin === 'bal') b.style.background = COLORS[k % COLORS.length];
+      b.onclick = () => {
+        if (ctx.over) return;
+        Voice.stop();
+        if (oi === q.a) { ctx.over = true; b.classList.add('ok'); if (skin === 'bal') SFX.pop(); ctx.done(ctx.tries === 0); wrap.querySelectorAll('button').forEach((x) => (x.disabled = true)); }
+        else { b.classList.add('no'); b.disabled = true; wrongFx(b, ctx); if (ctx.tries >= 2) { const c = [...wrap.children][order.indexOf(q.a)]; c.classList.add('hint'); } }
+      };
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+  },
+  tf(q, box, ctx) {
+    box.innerHTML = qHead(q, EN ? '✔️ True or False?' : '🚪 صح أم خطأ؟');
+    const w = el('div', 'tf');
+    [[true, EN ? 'True' : 'صح', '✅', 't'], [false, EN ? 'False' : 'خطأ', '❌', 'f']].forEach(([v, lab, ic, c]) => {
+      const b = el('button', 'opt ' + c, `<span>${ic}</span>${lab}`);
+      b.onclick = () => {
+        if (ctx.over) return;
+        if (v === q.a) { ctx.over = true; b.classList.add('ok'); ctx.done(ctx.tries === 0); }
+        else { b.classList.add('no'); wrongFx(b, ctx); ctx.tries = 2; ctx.over = true; [...w.children].find((x) => x !== b).classList.add('ok'); ctx.done(false); }
+      };
+      w.appendChild(b);
+    });
+    box.appendChild(w);
+  },
+  match(q, box, ctx) {
+    const mem = q.p.length >= 3 && q.p.length <= 5 && q.p.every((p) => String(p[0]).length < 24 && String(p[1]).length < 24) && Math.random() < 0.35;
+    if (mem) return TPL.memory(q, box, ctx);
+    box.innerHTML = qHead(q, EN ? '🔗 Match' : '🔗 صِل كل كلمة بما يناسبها');
+    const m = el('div', 'match'), L = el('div', 'col'), R = el('div', 'col');
+    const left = shuffle(q.p.map((p, i) => i)), right = shuffle(q.p.map((p, i) => i));
+    let sel = null, left_ok = 0;
+    const mk = (i, side) => {
+      const b = el('button', 'opt' + (latin(q.p[i][side]) ? ' en' : ''), T(q.p[i][side])); b.dataset.i = i; b.dataset.s = side;
+      b.onclick = () => {
+        if (b.classList.contains('ok')) return;
+        SFX.tap(); Voice.auto(q.p[i][side]);
+        if (!sel || sel.dataset.s === b.dataset.s) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+        if (sel.dataset.i === b.dataset.i) {
+          [sel, b].forEach((x) => { x.classList.remove('sel'); x.classList.add('ok'); x.style.background = ['#d3f9d8', '#d0ebff', '#fff3bf', '#f3d9fa', '#ffe8cc', '#c5f6fa'][left_ok % 6]; });
+          sel = null; left_ok++; SFX.coin();
+          if (left_ok === q.p.length) ctx.done(ctx.tries <= 1);
+        } else { const s0 = sel; sel.classList.remove('sel'); sel = null; wrongFx(b, ctx); wrongFx(s0, { tries: 5 }); }
+      };
+      return b;
+    };
+    left.forEach((i) => L.appendChild(mk(i, 0))); right.forEach((i) => R.appendChild(mk(i, 1)));
+    m.append(L, R); box.appendChild(m);
+  },
+  memory(q, box, ctx) {
+    box.innerHTML = qHead(q, EN ? '🧠 Memory: find the pairs' : '🧠 لعبة الذاكرة: اقلب بطاقتين متناسبتين');
+    const cards = shuffle(q.p.flatMap((p, i) => [[i, 0], [i, 1]]));
+    const g = el('div', 'mem'); let open = [], found = 0, busy = false;
+    cards.forEach(([i, s]) => {
+      const b = el('button', 'opt back' + (latin(q.p[i][s]) ? ' en' : ''), T(q.p[i][s]));
+      b.onclick = () => {
+        if (busy || !b.classList.contains('back')) return;
+        SFX.tap(); b.classList.remove('back'); Voice.auto(q.p[i][s]); open.push([b, i]);
+        if (open.length === 2) {
+          busy = true;
+          const [[b1, i1], [b2, i2]] = open; open = [];
+          if (i1 === i2 && b1 !== b2) { setTimeout(() => { b1.classList.add('ok'); b2.classList.add('ok'); SFX.coin(); busy = false; found++; if (found === q.p.length) ctx.done(ctx.tries <= q.p.length); }, 350); }
+          else { ctx.tries++; setTimeout(() => { b1.classList.add('back'); b2.classList.add('back'); busy = false; }, 900); }
+        }
+      };
+      g.appendChild(b);
+    });
+    box.appendChild(g);
+  },
+  order(q, box, ctx) {
+    box.innerHTML = qHead(q, EN ? '🚂 Put in order' : '🚂 رتّب عربات القطار');
+    const slots = el('div', 'slots train'), pool = el('div', 'pool');
+    slots.innerHTML = `<span class="ph">🚂</span>`;
+    const picked = [];
+    const items = shuffle(q.o.map((o, i) => i));
+    const check = () => {
+      if (picked.length < q.o.length) return;
+      if (picked.every((v, k) => q.o[v] === q.o[k])) { ctx.over = true; slots.querySelectorAll('.opt').forEach((x) => x.classList.add('ok')); ctx.done(ctx.tries === 0); }
+      else {
+        wrongFx(slots, ctx);
+        if (ctx.tries >= 2) { ctx.over = true; slots.innerHTML = '<span class="ph">🚂</span>' + q.o.map((o) => `<span class="opt ok">${T(o)}</span>`).join(''); pool.innerHTML = ''; ctx.done(false); }
+        else setTimeout(() => { picked.length = 0; slots.querySelectorAll('.opt').forEach((x) => x.remove()); pool.querySelectorAll('.opt').forEach((x) => x.classList.remove('used')); }, 600);
+      }
+    };
+    items.forEach((i) => {
+      const b = el('button', 'opt' + (latin(q.o[i]) ? ' en' : ''), T(q.o[i]));
+      b.onclick = () => {
+        if (ctx.over || b.classList.contains('used')) return;
+        SFX.tap(); b.classList.add('used'); picked.push(i);
+        const c = el('button', 'opt' + (latin(q.o[i]) ? ' en' : ''), T(q.o[i]));
+        c.onclick = () => { if (ctx.over) return; const k = picked.indexOf(i); if (k >= 0) picked.splice(k, 1); c.remove(); b.classList.remove('used'); };
+        slots.appendChild(c); check();
+      };
+      pool.appendChild(b);
+    });
+    box.append(slots, pool);
+  },
+  fill(q, box, ctx) {
+    const parts = String(q.q).split(/_{3,}/);
+    const qq = Object.assign({}, q, { q: '' });
+    box.innerHTML = qHead(Object.assign(qq, { say: q.q }), EN ? '✏️ Fill in the blank' : '✏️ أكمل الفراغ');
+    const s = el('div', 'sentence' + (latin(q.q) ? ' en' : ''), T(parts[0]) + '<span class="blank">؟</span>' + T(parts.slice(1).join(' ')));
+    const pool = el('div', 'pool');
+    const order = shuffle(q.o.map((o, i) => i));
+    order.forEach((oi) => {
+      const b = el('button', 'opt' + (latin(q.o[oi]) ? ' en' : ''), T(q.o[oi]));
+      b.onclick = () => {
+        if (ctx.over) return;
+        if (oi === q.a) { ctx.over = true; const bl = s.querySelector('.blank'); bl.innerHTML = T(q.o[oi]); bl.classList.add('ok'); b.classList.add('ok'); ctx.done(ctx.tries === 0); }
+        else { b.classList.add('no'); b.disabled = true; wrongFx(b, ctx); if (ctx.tries >= 2) [...pool.children][order.indexOf(q.a)].classList.add('hint'); }
+      };
+      pool.appendChild(b);
+    });
+    box.append(s, pool);
+  },
+  sort(q, box, ctx) {
+    box.innerHTML = qHead(q, EN ? '🧺 Sort into baskets' : '🧺 ضع كل بطاقة في سلّتها');
+    const items = shuffle(q.items.map((x, i) => i));
+    const cur = el('div', 'sortq'), bins = el('div', 'bins');
+    let k = 0, miss = 0, wrongHere = 0;
+    const show = () => {
+      if (k >= items.length) { ctx.done(miss === 0); return; }
+      const it = q.items[items[k]]; wrongHere = 0;
+      cur.innerHTML = `<span class="opt${latin(it[0]) ? ' en' : ''}">${T(it[0])}</span>`;
+      if (sets.voice) Voice.auto(it[0]);
+    };
+    q.bins.forEach((bn, bi) => {
+      const b = el('button', 'bin', `${T(bn)}<span class="got"></span>`);
+      b.onclick = () => {
+        if (k >= items.length) return;
+        const it = q.items[items[k]];
+        if (it[1] === bi) { SFX.coin(); b.querySelector('.got').insertAdjacentHTML('beforeend', `<span>${T(it[0])}</span>`); bins.querySelectorAll('.bin').forEach((x) => x.classList.remove('hint')); k++; show(); }
+        else { wrongHere++; if (wrongHere === 1) miss++; ctx.tries++; SFX.no(); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 460); if (wrongHere >= 2) bins.children[it[1]].classList.add('hint'); }
+      };
+      bins.appendChild(b);
+    });
+    box.append(cur, bins); show();
+  },
+  num(q, box, ctx) {
+    box.innerHTML = qHead(q, EN ? '🔢 Type the answer' : '🔢 اكتب الجواب');
+    const ans = String(q.a).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g, '');
+    const disp = el('div', 'numdisp', '&nbsp;'); let v = '';
+    const extra = [...new Set(ans.replace(/[0-9]/g, '').split(''))];
+    const keys = ['7', '8', '9', 'del', '4', '5', '6', ...extra.slice(0, 1), '1', '2', '3', 'ok', '0', ...extra.slice(1, 3)];
+    if (!extra.length) keys.splice(7, 0, '');
+    const pad = el('div', 'pad');
+    const paint = () => { disp.textContent = v ? dg(v) : ' '; };
+    keys.forEach((k) => {
+      if (k === '') { pad.appendChild(el('span')); return; }
+      const b = el('button', k === 'ok' ? 'k-ok' : k === 'del' ? 'k-del' : '', k === 'ok' ? '✔' : k === 'del' ? '⌫' : dg(k));
+      if (k === 'ok') b.style.gridRow = 'span 2';
+      b.onclick = () => {
+        if (ctx.over) return; SFX.tap();
+        if (k === 'del') v = v.slice(0, -1);
+        else if (k === 'ok') {
+          if (!v) return;
+          if (v === ans || (+v === +ans && !isNaN(+ans))) { ctx.over = true; disp.classList.add('ok'); ctx.done(ctx.tries === 0); }
+          else { disp.classList.add('no'); wrongFx(disp, ctx); setTimeout(() => disp.classList.remove('no'), 500); v = ''; if (ctx.tries >= 2) { ctx.over = true; v = ans; paint(); disp.classList.add('ok'); ctx.done(false); return; } }
+        } else if (v.length < 14) v += k;
+        paint();
+      };
+      pad.appendChild(b);
+    });
+    paint(); box.append(disp, pad);
+  },
+  spell(q, box, ctx) {
+    box.innerHTML = qHead(q, EN ? '🔤 Spell the word' : '🔤 رتّب الحروف');
+    const word = String(q.a), letters = [...word.replace(/\s/g, '')];
+    const slots = el('div', 'slots' + (latin(word) ? ' en' : '')), pool = el('div', 'pool');
+    if (latin(word)) { slots.style.direction = 'ltr'; pool.style.direction = 'ltr'; }
+    const picked = [];
+    shuffle(letters.map((c, i) => i)).forEach((i) => {
+      const b = el('button', 'opt' + (latin(word) ? ' en' : ''), esc(letters[i]));
+      b.onclick = () => {
+        if (ctx.over || b.classList.contains('used')) return;
+        SFX.tap(); b.classList.add('used'); picked.push(i);
+        const c = el('span', 'opt', esc(letters[i])); slots.appendChild(c);
+        if (picked.length === letters.length) {
+          const got = picked.map((j) => letters[j]).join('');
+          if (got === letters.join('')) { ctx.over = true; slots.querySelectorAll('.opt').forEach((x) => x.classList.add('ok')); Voice.auto(word); ctx.done(ctx.tries === 0); }
+          else {
+            wrongFx(slots, ctx);
+            if (ctx.tries >= 2) { ctx.over = true; slots.innerHTML = letters.map((x) => `<span class="opt ok">${esc(x)}</span>`).join(''); ctx.done(false); }
+            else setTimeout(() => { picked.length = 0; slots.innerHTML = ''; pool.querySelectorAll('.opt').forEach((x) => x.classList.remove('used')); }, 600);
+          }
+        }
+      };
+      pool.appendChild(b);
+    });
+    box.append(slots, pool);
+  },
+};
+
+/* ---------- ملف الطالب والإعدادات ---------- */
+function openProfile() {
+  const d = el('dialog'); let pick = profile ? profile.av : 0;
+  d.innerHTML = `<h2 style="margin:0">اختر اسمك وصورتك</h2><input id="pn" maxlength="20" placeholder="اسمك" value="${esc(profile ? profile.name : '')}">
+    <div class="avs">${AVATARS.map((a, i) => `<button type="button" style="--bg:${a[1]}" data-i="${i}" aria-pressed="${i === pick}">${a[0]}</button>`).join('')}</div>
+    <div class="row"><button class="btn go" id="pok">حفظ</button><button class="btn alt" id="pno">إلغاء</button></div>`;
+  document.body.appendChild(d); d.showModal();
+  d.querySelector('.avs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; d.querySelectorAll('.avs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); };
+  d.querySelector('#pok').onclick = () => { const n = d.querySelector('#pn').value.trim(); if (!n) return; profile = { name: n, av: pick, since: (profile && profile.since) || Date.now() }; store.set('allawh-profile', profile); d.close(); d.remove(); route(); };
+  d.querySelector('#pno').onclick = () => { d.close(); d.remove(); };
+}
+function openSettings() {
+  const d = el('dialog');
+  const row = (k, lab) => `<label style="display:flex;align-items:center;gap:10px;margin:10px 0;font-size:19px"><input type="checkbox" data-k="${k}" ${sets[k] ? 'checked' : ''} style="width:26px;height:26px;margin:0">${lab}</label>`;
+  d.innerHTML = `<h2 style="margin:0 0 6px">الإعدادات</h2>${row('voice', 'قراءة الأسئلة بصوت مسموع')}${row('sound', 'المؤثرات الصوتية')}${row('calm', 'هدوء: بلا قصاصات ولا زينة متحركة')}${row('big', 'تكبير الخط')}
+    <div class="row"><button class="btn alt" id="prof">✏️ اسمي وصورتي</button><button class="btn go" id="sok">تم</button></div>`;
+  document.body.appendChild(d); d.showModal();
+  d.querySelectorAll('[data-k]').forEach((c) => (c.onchange = () => { sets[c.dataset.k] = c.checked; saveSets(); }));
+  d.querySelector('#sok').onclick = () => { d.close(); d.remove(); route(); };
+  d.querySelector('#prof').onclick = () => { d.close(); d.remove(); openProfile(); };
+}
+
+/* ---------- التوجيه ---------- */
+function route() {
+  profile = store.get('allawh-profile', null); prog = store.get(PK, {});
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  if (h[0] === 's' && h[1]) return viewStage(decodeURIComponent(h[1]));
+  if (h[0] === 'b' && h[1] != null) return viewBoss(+h[1]);
+  if (h[0] === 'p') return viewPlay();
+  if (h[0] === 'r') return;
+  if (h[0] === 'bag') return viewBag();
+  Voice.stop(); viewMap();
+}
+document.documentElement.style.setProperty('--a', B.color || '#e5484d');
+document.documentElement.style.setProperty('--b', B.color2 || '#3aa0e0');
+document.documentElement.style.setProperty('--soft', B.soft || '#fff5f5');
+saveSets();
+window.addEventListener('hashchange', route);
+route();
+// للاختبار الآلي: يحلّ السؤال الحالي
+window.__pg = { B, TPL, get run() { return run; }, lessons };
+})();
+</script>
+</body></html>
